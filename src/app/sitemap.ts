@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getSettings, getStories, getTrips } from "@/lib/content";
 import { locales } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = siteUrl();
   const [settings, trips, stories] = await Promise.all([getSettings(), getTrips(), getStories()]);
   const paths = [
     "",

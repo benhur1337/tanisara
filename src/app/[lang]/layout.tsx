@@ -7,6 +7,7 @@ import { getSettings } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import { hasLocale, locales, t } from "@/lib/i18n";
 import "../globals.css";
+import { siteUrl } from "@/lib/site-url";
 
 const anuphan = Anuphan({
   variable: "--font-anuphan",
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const settings = await getSettings();
   const name = t(settings.siteName, lang);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    metadataBase: new URL(siteUrl()),
     title: { default: `${name} – ${t(settings.location, lang)}`, template: `%s – ${name}` },
     description: t(settings.tagline, lang),
     robots: settings.noindex ? { index: false, follow: false } : undefined,
