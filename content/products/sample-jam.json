@@ -1,0 +1,11 @@
+{
+  "slug": "sample-jam",
+  "published": true,
+  "order": 2,
+  "name": { "th": "แยมผลไม้โฮมเมด (ตัวอย่าง)", "en": "Homemade fruit jam (sample)" },
+  "description": { "th": "สินค้าตัวอย่าง รับที่คาเฟ่เท่านั้น", "en": "A sample product, collection from the café only." },
+  "price": 120,
+  "stock": "low",
+  "fulfilment": "collect",
+  "photo": { "src": "/images/placeholders/product.svg", "alt": { "th": "ขวดแยมบนโต๊ะไม้ (ภาพตัวอย่าง)", "en": "A jar of jam on a wooden table (placeholder image)" } }
+}

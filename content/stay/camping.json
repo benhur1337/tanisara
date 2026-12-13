@@ -1,0 +1,44 @@
+{
+  "id": "camping",
+  "published": true,
+  "title": { "th": "แคมป์ปิ้ง", "en": "Camping" },
+  "summary": {
+    "th": "ลานกางเต็นท์บนหญ้า วิวหุบเขา ใกล้คาเฟ่",
+    "en": "Grass pitches with a valley view, next to the café"
+  },
+  "description": {
+    "th": "กางเต็นท์ใต้ฟ้าเปิดของหุบเขาลำพญากลาง ตื่นมาเจอหมอกและกาแฟร้อนจากคาเฟ่ เหมาะกับครอบครัวและกลุ่มเพื่อน",
+    "en": "Pitch your tent under the open sky of the Lamphayaklang valley, then wake up to the morning mist and a hot coffee from the café. Good for families and groups of friends."
+  },
+  "photos": [
+    {
+      "src": "/images/placeholders/camping.svg",
+      "alt": { "th": "เต็นท์บนลานหญ้า มีภูเขาเป็นฉากหลัง (ภาพตัวอย่าง)", "en": "Tents on the grass with hills behind (placeholder image)" }
+    },
+    {
+      "src": "/images/placeholders/sunset.svg",
+      "alt": { "th": "ท้องฟ้ายามเย็นเหนือลานกางเต็นท์ (ภาพตัวอย่าง)", "en": "Evening sky over the camping ground (placeholder image)" }
+    }
+  ],
+  "capacity": {
+    "units": 6,
+    "label": { "th": "รับได้ 6 เต็นท์", "en": "Space for 6 tents" }
+  },
+  "facilities": [
+    { "th": "ลานหญ้าสำหรับกางเต็นท์ (นำเต็นท์มาเอง หรือสอบถามเต็นท์ให้เช่า)", "en": "Grass pitches (bring your own tent, or ask about tent hire)" },
+    { "th": "ห้องน้ำ–ห้องอาบน้ำรวม", "en": "Shared toilets and showers" },
+    { "th": "ที่จอดรถ", "en": "Parking" },
+    { "th": "คาเฟ่อยู่ใกล้ ๆ สำหรับกาแฟยามเช้า", "en": "Café on site for morning coffee" }
+  ],
+  "rate": {
+    "amount": null,
+    "unit": { "th": "ต่อเต็นท์ / คืน", "en": "per tent / night" },
+    "note": { "th": "รอยืนยันราคา", "en": "Rate to be confirmed" }
+  },
+  "checkIn": { "th": "รอยืนยัน", "en": "To be confirmed" },
+  "checkOut": { "th": "รอยืนยัน", "en": "To be confirmed" },
+  "toConfirm": {
+    "th": "จำนวนลานกางเต็นท์ สิ่งอำนวยความสะดวก และราคา รอเจ้าของยืนยันก่อนเปิดเว็บไซต์",
+    "en": "Pitch numbers, facilities and rates are awaiting the owner's confirmation before launch."
+  }
+}

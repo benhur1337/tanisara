@@ -1,0 +1,51 @@
+{
+  "slug": "sub-sai-waterfall",
+  "code": "A",
+  "order": 1,
+  "published": true,
+  "title": { "th": "น้ำตกซับไทร ชั้น 1–3", "en": "Sub Sai Waterfall, levels 1–3" },
+  "summary": {
+    "th": "เดินเท้าตามลำธารขึ้นไปเล่นน้ำตกซับไทรทั้งสามชั้น",
+    "en": "Follow the stream up to all three levels of Sub Sai Waterfall"
+  },
+  "description": {
+    "th": "ไกด์ท้องถิ่นพาเดินตามลำธารผ่านป่าขึ้นไปชมน้ำตกซับไทรชั้น 1 ถึง 3 แวะพักเล่นน้ำ ถ่ายรูป และกินของว่างริมน้ำ ปริมาณน้ำเปลี่ยนไปตามฤดูกาล ดูประกาศล่าสุดก่อนจอง",
+    "en": "A local guide leads you along the stream through the forest to levels 1 to 3 of Sub Sai Waterfall, with stops to swim, take photos and have snacks by the water. Water flow changes with the season, so check the latest update before you book."
+  },
+  "pricePerPerson": 200,
+  "minGroup": 4,
+  "maxGroup": null,
+  "inclusions": [
+    { "th": "รถรับ–ส่ง", "en": "Transport" },
+    { "th": "ของว่าง", "en": "Snacks" },
+    { "th": "น้ำดื่ม", "en": "Drinking water" },
+    { "th": "ไกด์ท้องถิ่น", "en": "Local guide" }
+  ],
+  "meetingPoint": { "th": "คาเฟ่ธนิสราฟาร์ม (รอยืนยัน)", "en": "tanisaraCafe (to be confirmed)" },
+  "duration": { "th": "รอยืนยัน", "en": "To be confirmed" },
+  "departureTimes": { "th": "รอยืนยัน", "en": "To be confirmed" },
+  "availability": {
+    "th": "ดีที่สุดช่วงฤดูฝนถึงต้นฤดูหนาวที่น้ำยังมาก (รอยืนยัน)",
+    "en": "Best from the rainy season into early cool season, when the water is high (to be confirmed)"
+  },
+  "suitability": {
+    "th": "ต้องเดินบนทางลื่นและข้ามลำธาร ควรใส่รองเท้าที่เดินลุยน้ำได้ (รอยืนยัน)",
+    "en": "Involves walking on slippery paths and crossing the stream; wear shoes that can get wet (to be confirmed)"
+  },
+  "photos": [
+    {
+      "src": "/images/placeholders/waterfall.svg",
+      "alt": { "th": "น้ำตกไหลลงแอ่งน้ำในป่า (ภาพตัวอย่าง)", "en": "A waterfall pouring into a forest pool (placeholder image)" }
+    }
+  ],
+  "notices": [
+    {
+      "date": "2026-12-01",
+      "published": true,
+      "text": {
+        "th": "ตัวอย่างประกาศ: ช่วงนี้น้ำตกชั้น 3 น้ำน้อยลง แต่ชั้น 1–2 ยังเล่นน้ำได้",
+        "en": "Sample notice: water flow at level 3 is lower at the moment, but levels 1–2 are still good for swimming."
+      }
+    }
+  ]
+}

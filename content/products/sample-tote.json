@@ -1,0 +1,11 @@
+{
+  "slug": "sample-tote",
+  "published": true,
+  "order": 3,
+  "name": { "th": "กระเป๋าผ้าลำพญากลาง (ตัวอย่าง)", "en": "Lamphayaklang tote bag (sample)" },
+  "description": { "th": "สินค้าตัวอย่าง ส่งได้ทั่วประเทศ", "en": "A sample product that can be delivered." },
+  "price": 290,
+  "stock": "out",
+  "fulfilment": "delivery",
+  "photo": { "src": "/images/placeholders/product.svg", "alt": { "th": "กระเป๋าผ้า (ภาพตัวอย่าง)", "en": "A cloth tote bag (placeholder image)" } }
+}

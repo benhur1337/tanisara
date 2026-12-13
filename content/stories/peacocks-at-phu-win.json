@@ -1,0 +1,20 @@
+{
+  "slug": "peacocks-at-phu-win",
+  "date": "2026-11-20",
+  "published": true,
+  "kind": "story",
+  "title": { "th": "เช้าวันหนึ่งกับนกยูงที่ภูวินแคมป์", "en": "A morning with the peacocks at Phu Win Camp" },
+  "excerpt": {
+    "th": "ตัวอย่างเรื่องเล่า: ทำไมต้องออกเดินแต่เช้า ถ้าอยากเห็นนกยูง",
+    "en": "Sample story: why an early start gives you the best chance of seeing peacocks."
+  },
+  "body": {
+    "th": "นี่คือตัวอย่างเรื่องเล่าจากชุมชนลำพญากลาง\n\nนกยูงมักออกมาหากินช่วงเช้าตรู่ ก่อนแดดแรง ถ้าเดินเงียบ ๆ ตามไกด์ไป มีโอกาสได้ยินเสียงร้องและเห็นนกยูงรำแพนบนเนินเขา\n\nหลังจากนั้นแวะจุดชมวิว ถ่ายรูปหุบเขาที่ยังมีหมอกลอยอยู่ แล้วกลับมากินกาแฟที่คาเฟ่",
+    "en": "This is a sample story from the Lamphayaklang community.\n\nPeacocks usually come out to feed early, before the sun gets strong. Walk quietly behind your guide and you may hear their calls and see one display its tail on the hillside.\n\nAfterwards, stop at the viewpoint to photograph the valley while the mist is still lifting, then come back to the café for coffee."
+  },
+  "photo": {
+    "src": "/images/placeholders/mountain.svg",
+    "alt": { "th": "เนินเขายามเช้ามีหมอกลอย (ภาพตัวอย่าง)", "en": "Misty hills in the early morning (placeholder image)" }
+  },
+  "relatedTrips": ["phu-win-camp"]
+}

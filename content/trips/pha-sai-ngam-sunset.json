@@ -1,0 +1,39 @@
+{
+  "slug": "pha-sai-ngam-sunset",
+  "code": "C",
+  "order": 3,
+  "published": true,
+  "title": { "th": "ชมพระอาทิตย์ตกที่ผาสายงาม", "en": "Sunset at Pha Sai Ngam" },
+  "summary": {
+    "th": "ขึ้นไปนั่งรอพระอาทิตย์ตกบนผาสายงาม",
+    "en": "Watch the sun go down from the Pha Sai Ngam cliff"
+  },
+  "description": {
+    "th": "ไกด์พาขึ้นไปยังผาสายงามช่วงบ่ายแก่ ๆ นั่งพักกินของว่าง ดูท้องฟ้าเปลี่ยนสีจนพระอาทิตย์ลับเขา แล้วกลับลงมาพร้อมกัน",
+    "en": "Your guide takes you up to Pha Sai Ngam in the late afternoon. Relax with snacks while the sky changes colour and the sun sets behind the hills, then come back down together."
+  },
+  "pricePerPerson": 200,
+  "minGroup": 4,
+  "maxGroup": null,
+  "inclusions": [
+    { "th": "รถรับ–ส่ง", "en": "Transport" },
+    { "th": "ของว่าง", "en": "Snacks" },
+    { "th": "น้ำดื่ม", "en": "Drinking water" },
+    { "th": "ไกด์ท้องถิ่น", "en": "Local guide" }
+  ],
+  "meetingPoint": { "th": "คาเฟ่ธนิสราฟาร์ม (รอยืนยัน)", "en": "tanisaraCafe (to be confirmed)" },
+  "duration": { "th": "รอยืนยัน", "en": "To be confirmed" },
+  "departureTimes": { "th": "ช่วงบ่ายแก่ (รอยืนยัน)", "en": "Late afternoon (to be confirmed)" },
+  "availability": { "th": "ขึ้นอยู่กับสภาพอากาศ (รอยืนยัน)", "en": "Weather dependent (to be confirmed)" },
+  "suitability": {
+    "th": "ควรเตรียมไฟฉายสำหรับขากลับ (รอยืนยัน)",
+    "en": "Bring a torch for the walk back (to be confirmed)"
+  },
+  "photos": [
+    {
+      "src": "/images/placeholders/sunset.svg",
+      "alt": { "th": "พระอาทิตย์ตกหลังแนวเขา (ภาพตัวอย่าง)", "en": "The sun setting behind a line of hills (placeholder image)" }
+    }
+  ],
+  "notices": []
+}

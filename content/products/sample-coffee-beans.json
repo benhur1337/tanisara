@@ -1,0 +1,11 @@
+{
+  "slug": "sample-coffee-beans",
+  "published": true,
+  "order": 1,
+  "name": { "th": "เมล็ดกาแฟคั่ว 250 กรัม (ตัวอย่าง)", "en": "Roasted coffee beans, 250 g (sample)" },
+  "description": { "th": "สินค้าตัวอย่างเพื่อแสดงหน้าร้าน", "en": "A sample product to show how the shop will look." },
+  "price": 250,
+  "stock": "in-stock",
+  "fulfilment": "both",
+  "photo": { "src": "/images/placeholders/coffee.svg", "alt": { "th": "ถุงเมล็ดกาแฟ (ภาพตัวอย่าง)", "en": "A bag of coffee beans (placeholder image)" } }
+}

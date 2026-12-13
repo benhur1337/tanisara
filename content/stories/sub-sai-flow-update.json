@@ -1,0 +1,20 @@
+{
+  "slug": "sub-sai-flow-update",
+  "date": "2026-12-01",
+  "published": true,
+  "kind": "update",
+  "title": { "th": "อัปเดตน้ำตกซับไทร: ต้นเดือนธันวาคม", "en": "Sub Sai Waterfall update: early December" },
+  "excerpt": {
+    "th": "ตัวอย่างข่าว: ปลายฝนต้นหนาว น้ำตกชั้น 1–2 ยังเล่นน้ำได้",
+    "en": "Sample update: as the rains end, levels 1–2 are still good for swimming."
+  },
+  "body": {
+    "th": "นี่คือตัวอย่างบทความอัปเดตตามฤดูกาล เจ้าของสามารถแก้ไขข้อความนี้ได้จากหน้าจัดการเนื้อหา\n\nช่วงต้นเดือนธันวาคม น้ำตกซับไทรชั้น 1 และ 2 ยังมีน้ำพอให้เล่นน้ำได้ ส่วนชั้น 3 น้ำเริ่มน้อยลง ทางเดินบางช่วงยังลื่น ควรใส่รองเท้าที่ลุยน้ำได้\n\nถ้าอยากไปกับไกด์ท้องถิ่น ดูรายละเอียดทริป A ได้เลย",
+    "en": "This is a sample seasonal update. The owner can edit this text from the content editor.\n\nIn early December, levels 1 and 2 of Sub Sai Waterfall still have enough water for swimming, while level 3 is getting lower. Parts of the path are still slippery, so wear shoes that can get wet.\n\nIf you'd like to go with a local guide, see the details for Trip A."
+  },
+  "photo": {
+    "src": "/images/placeholders/waterfall.svg",
+    "alt": { "th": "น้ำตกในป่าช่วงปลายฝน (ภาพตัวอย่าง)", "en": "A forest waterfall at the end of the rainy season (placeholder image)" }
+  },
+  "relatedTrips": ["sub-sai-waterfall"]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "phu-win-camp",
+  "code": "B",
+  "order": 2,
+  "published": true,
+  "title": { "th": "เดินเขา ส่องนกยูง ที่ภูวินแคมป์", "en": "Mountain walk and peacocks at Phu Win Camp" },
+  "summary": {
+    "th": "เดินเขา ส่องนกยูง ชมวิว และถ่ายรูปที่ภูวินแคมป์",
+    "en": "A mountain walk with peacock spotting, viewpoints and photography at Phu Win Camp"
+  },
+  "description": {
+    "th": "เดินเขาสบาย ๆ กับไกด์ท้องถิ่นที่ภูวินแคมป์ มองหานกยูง แวะจุดชมวิว และหามุมถ่ายรูปสวย ๆ ของหุบเขา",
+    "en": "An easy-going mountain walk with a local guide at Phu Win Camp: look out for peacocks, stop at the viewpoints and find the best angles to photograph the valley."
+  },
+  "pricePerPerson": 150,
+  "minGroup": 4,
+  "maxGroup": null,
+  "inclusions": [
+    { "th": "รถรับ–ส่ง", "en": "Transport" },
+    { "th": "ของว่าง", "en": "Snacks" },
+    { "th": "น้ำดื่ม", "en": "Drinking water" },
+    { "th": "ไกด์ท้องถิ่น", "en": "Local guide" }
+  ],
+  "meetingPoint": { "th": "คาเฟ่ธนิสราฟาร์ม (รอยืนยัน)", "en": "tanisaraCafe (to be confirmed)" },
+  "duration": { "th": "รอยืนยัน", "en": "To be confirmed" },
+  "departureTimes": { "th": "รอยืนยัน (ช่วงเช้ามีโอกาสเห็นนกยูงมากกว่า)", "en": "To be confirmed (peacocks are more likely in the early morning)" },
+  "availability": { "th": "ตลอดปี (รอยืนยัน)", "en": "All year (to be confirmed)" },
+  "suitability": {
+    "th": "เดินขึ้นเนินได้ในระดับปานกลาง (รอยืนยัน)",
+    "en": "Moderate uphill walking (to be confirmed)"
+  },
+  "photos": [
+    {
+      "src": "/images/placeholders/mountain.svg",
+      "alt": { "th": "เส้นทางเดินขึ้นเขาและจุดชมวิว (ภาพตัวอย่าง)", "en": "A hill trail leading to a viewpoint (placeholder image)" }
+    }
+  ],
+  "notices": []
+}

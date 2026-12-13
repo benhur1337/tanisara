@@ -1,0 +1,31 @@
+{
+  "note": {
+    "th": "เมนูตัวอย่าง รอเมนูและราคาจริงจากร้าน",
+    "en": "Sample menu: the café's real menu and prices are still to come."
+  },
+  "sections": [
+    {
+      "title": { "th": "กาแฟ", "en": "Coffee" },
+      "items": [
+        { "name": { "th": "อเมริกาโน่", "en": "Americano" }, "description": { "th": "ร้อน / เย็น", "en": "Hot or iced" }, "price": 50, "published": true },
+        { "name": { "th": "ลาเต้", "en": "Latte" }, "description": { "th": "ร้อน / เย็น", "en": "Hot or iced" }, "price": 60, "published": true },
+        { "name": { "th": "กาแฟดริปเมล็ดไทย", "en": "Thai single-origin drip" }, "description": { "th": "ถามบาริสต้าได้ว่าวันนี้มีเมล็ดอะไร", "en": "Ask which beans we have today" }, "price": 80, "published": true }
+      ]
+    },
+    {
+      "title": { "th": "เครื่องดื่มอื่น ๆ", "en": "Other drinks" },
+      "items": [
+        { "name": { "th": "ชาไทย", "en": "Thai tea" }, "description": { "th": "", "en": "" }, "price": 50, "published": true },
+        { "name": { "th": "โกโก้", "en": "Cocoa" }, "description": { "th": "", "en": "" }, "price": 55, "published": true },
+        { "name": { "th": "น้ำผลไม้ตามฤดูกาล", "en": "Seasonal fruit juice" }, "description": { "th": "", "en": "" }, "price": 60, "published": true }
+      ]
+    },
+    {
+      "title": { "th": "ของกินเล่น", "en": "Snacks" },
+      "items": [
+        { "name": { "th": "ขนมปังปิ้งกับแยมผลไม้", "en": "Toast with fruit jam" }, "description": { "th": "", "en": "" }, "price": 45, "published": true },
+        { "name": { "th": "เค้กโฮมเมด", "en": "Homemade cake" }, "description": { "th": "หมุนเวียนทุกวัน", "en": "Changes daily" }, "price": 65, "published": true }
+      ]
+    }
+  ]
+}

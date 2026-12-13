@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-13",
+  "note": {
+    "th": "ข้อมูลตัวอย่าง ใช้ทดสอบปฏิทินเท่านั้น",
+    "en": "Sample data for testing the calendar only."
+  },
+  "camping": [
+    { "date": "2026-12-19", "status": "limited", "note": { "th": "เหลือ 2 ลาน", "en": "2 pitches left" } },
+    { "date": "2026-12-20", "status": "limited", "note": { "th": "เหลือ 1 ลาน", "en": "1 pitch left" } },
+    { "date": "2026-12-31", "status": "unavailable", "note": { "th": "เต็ม", "en": "Full" } },
+    { "date": "2027-01-01", "status": "unavailable", "note": { "th": "เต็ม", "en": "Full" } }
+  ],
+  "homestay": [
+    { "date": "2026-12-19", "status": "unavailable", "note": { "th": "มีผู้จองแล้ว", "en": "Booked" } },
+    { "date": "2026-12-20", "status": "unavailable", "note": { "th": "มีผู้จองแล้ว", "en": "Booked" } },
+    { "date": "2026-12-31", "status": "unavailable", "note": { "th": "มีผู้จองแล้ว", "en": "Booked" } }
+  ],
+  "trips": [
+    { "date": "2026-12-25", "status": "limited", "note": { "th": "ไกด์ว่างเฉพาะช่วงเช้า", "en": "Guide free in the morning only" } },
+    { "date": "2027-01-01", "status": "unavailable", "note": { "th": "งดทริป", "en": "No trips" } }
+  ]
+}

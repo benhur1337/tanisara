@@ -1,0 +1,43 @@
+{
+  "id": "homestay",
+  "published": true,
+  "title": { "th": "โฮมสเตย์", "en": "Homestay" },
+  "summary": {
+    "th": "ห้องพักหนึ่งห้อง บรรยากาศบ้าน ๆ เงียบสงบ",
+    "en": "One quiet room with a homely feel"
+  },
+  "description": {
+    "th": "ห้องพักแบบโฮมสเตย์หนึ่งห้องสำหรับคนที่อยากพักค้างคืนแบบสบาย ๆ ไม่ต้องกางเต็นท์ ตื่นเช้ามาเดินเล่นในหุบเขา แล้วแวะคาเฟ่",
+    "en": "A single homestay room for guests who want a comfortable night without a tent. Wake up, walk the valley, then stop by the café."
+  },
+  "photos": [
+    {
+      "src": "/images/placeholders/homestay.svg",
+      "alt": { "th": "บ้านพักโฮมสเตย์หลังเล็กท่ามกลางต้นไม้ (ภาพตัวอย่าง)", "en": "The small homestay house among the trees (placeholder image)" }
+    },
+    {
+      "src": "/images/placeholders/valley.svg",
+      "alt": { "th": "วิวหุบเขายามเช้าใกล้ที่พัก (ภาพตัวอย่าง)", "en": "Morning valley view near the homestay (placeholder image)" }
+    }
+  ],
+  "capacity": {
+    "units": 1,
+    "label": { "th": "ห้องพัก 1 ห้อง (รอยืนยันจำนวนผู้เข้าพัก)", "en": "1 room (occupancy to be confirmed)" }
+  },
+  "facilities": [
+    { "th": "ที่นอนและเครื่องนอน", "en": "Bed and bedding" },
+    { "th": "ห้องน้ำ (รอยืนยันว่าเป็นห้องน้ำในตัวหรือรวม)", "en": "Bathroom (private or shared to be confirmed)" },
+    { "th": "ที่จอดรถ", "en": "Parking" }
+  ],
+  "rate": {
+    "amount": null,
+    "unit": { "th": "ต่อห้อง / คืน", "en": "per room / night" },
+    "note": { "th": "รอยืนยันราคา", "en": "Rate to be confirmed" }
+  },
+  "checkIn": { "th": "รอยืนยัน", "en": "To be confirmed" },
+  "checkOut": { "th": "รอยืนยัน", "en": "To be confirmed" },
+  "toConfirm": {
+    "th": "จำนวนผู้เข้าพักต่อห้อง สิ่งอำนวยความสะดวก และราคา รอเจ้าของยืนยันก่อนเปิดเว็บไซต์",
+    "en": "Room occupancy, facilities and rates are awaiting the owner's confirmation before launch."
+  }
+}

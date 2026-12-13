@@ -1,0 +1,24 @@
+{
+  "intro": {
+    "th": "กาแฟ เครื่องดื่ม และของกินเล่นจากในชุมชน นั่งชิล ๆ มองวิวหุบเขาได้ทั้งวัน เสาร์–อาทิตย์เปิดตั้งแต่เจ็ดโมงเช้า มาทันหมอกยามเช้าพอดี",
+    "en": "Coffee, drinks and snacks from the community, with a view across the valley. On weekends we open at 7 a.m., just in time for the morning mist."
+  },
+  "photos": [
+    {
+      "src": "/images/placeholders/cafe.svg",
+      "alt": { "th": "ภายในคาเฟ่ธนิสราฟาร์ม มีโต๊ะไม้หันออกไปทางหุบเขา (ภาพตัวอย่าง)", "en": "Inside tanisaraCafe, with wooden tables facing the valley (placeholder image)" }
+    },
+    {
+      "src": "/images/placeholders/coffee.svg",
+      "alt": { "th": "กาแฟร้อนบนโต๊ะไม้ริมหน้าต่าง (ภาพตัวอย่าง)", "en": "A hot coffee on a wooden table by the window (placeholder image)" }
+    },
+    {
+      "src": "/images/placeholders/valley.svg",
+      "alt": { "th": "วิวหุบเขาจากระเบียงคาเฟ่ (ภาพตัวอย่าง)", "en": "The valley view from the café terrace (placeholder image)" }
+    }
+  ],
+  "directions": {
+    "th": "คาเฟ่อยู่ใน ต.ลำพญากลาง อ.มวกเหล็ก จ.สระบุรี ใช้ปุ่ม \"เปิดแผนที่\" เพื่อนำทาง หากหลงทางโทรหาเราได้เลย\n\nมีที่จอดรถหน้าคาเฟ่ (รอยืนยัน)",
+    "en": "The café is in Lamphayaklang, Muak Lek district, Saraburi. Use the \"Open map\" button for directions, and call us if you get lost.\n\nParking is available in front of the café (to be confirmed)."
+  }
+}

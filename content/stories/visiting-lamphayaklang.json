@@ -1,0 +1,20 @@
+{
+  "slug": "visiting-lamphayaklang",
+  "date": "2026-11-01",
+  "published": true,
+  "kind": "info",
+  "title": { "th": "มาเที่ยวลำพญากลาง: ข้อมูลเบื้องต้น", "en": "Visiting Lamphayaklang: the basics" },
+  "excerpt": {
+    "th": "ตัวอย่างข้อมูลสำหรับผู้มาเยือน: ช่วงเวลาที่เหมาะ สิ่งที่ควรเตรียม และการเดินทาง",
+    "en": "Sample visitor information: when to come, what to bring and how to get here."
+  },
+  "body": {
+    "th": "นี่คือตัวอย่างหน้าข้อมูลสำหรับผู้มาเยือน\n\nลำพญากลางเป็นตำบลในอำเภอมวกเหล็ก จังหวัดสระบุรี อากาศเย็นสบายช่วงปลายปี เช้า ๆ มักมีหมอก ควรเตรียมเสื้อกันหนาวบาง ๆ ถ้ามาค้างคืน\n\nถ้าจะไปน้ำตกหรือเดินเขา ใส่รองเท้าที่เดินสบาย และพกหมวกกับครีมกันแดด",
+    "en": "This is a sample visitor information page.\n\nLamphayaklang is a subdistrict of Muak Lek, Saraburi. It is cool towards the end of the year and the mornings are often misty, so bring a light jacket if you stay overnight.\n\nFor the waterfall or hill walks, wear comfortable shoes and bring a hat and sunscreen."
+  },
+  "photo": {
+    "src": "/images/placeholders/valley.svg",
+    "alt": { "th": "ทุ่งหญ้าและภูเขาในหุบเขาลำพญากลาง (ภาพตัวอย่าง)", "en": "Fields and hills in the Lamphayaklang valley (placeholder image)" }
+  },
+  "relatedTrips": ["pha-sai-ngam-sunset"]
+}

@@ -1,0 +1,25 @@
+{
+  "heroTitle": {
+    "th": "แวะพัก จิบกาแฟ แล้วออกไปเที่ยวหุบเขาลำพญากลาง",
+    "en": "Stop for coffee, stay a night, explore the Lamphayaklang valley"
+  },
+  "heroText": {
+    "th": "ธนิสราฟาร์มคือคาเฟ่เล็ก ๆ ในหุบเขา อ.มวกเหล็ก มีลานกางเต็นท์ ห้องพักโฮมสเตย์ และทริปเที่ยวน้ำตก ภูเขา และจุดชมพระอาทิตย์ตกกับไกด์ท้องถิ่น",
+    "en": "tanisaraCafe is a small valley café in Muak Lek, with a camping ground, a homestay room and guided trips to waterfalls, hills and sunset viewpoints with a local guide."
+  },
+  "heroImage": {
+    "src": "/images/placeholders/valley.svg",
+    "alt": {
+      "th": "หุบเขาลำพญากลางยามเช้า มีทุ่งหญ้าและภูเขาเป็นฉากหลัง (ภาพตัวอย่าง)",
+      "en": "The Lamphayaklang valley in the morning, with fields and hills behind (placeholder image)"
+    }
+  },
+  "cafeRoute": {
+    "th": "เมนู เวลาเปิด และเส้นทางมาคาเฟ่",
+    "en": "Menu, opening hours and directions"
+  },
+  "exploreRoute": {
+    "th": "เรื่องเล่า ข่าวตามฤดูกาล และข้อมูลสำหรับผู้มาเยือน",
+    "en": "Local stories, seasonal updates and visitor information"
+  }
+}

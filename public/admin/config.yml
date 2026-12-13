@@ -1,0 +1,303 @@
+# Content editor for tanisaraCafe (Decap CMS). Open /admin on the site.
+# Every text field has a Thai (ไทย) and an English box.
+# Changes are saved as drafts, reviewed, then published (publish_mode below);
+# publishing commits to the repository and the site rebuilds.
+
+backend:
+  name: github
+  repo: benhur1337/tanisara
+  branch: main
+  # base_url: https://your-oauth-proxy.example.com   # see README: "Content editor login"
+
+# Lets you edit locally with `npx decap-server` running next to `npm run dev`.
+local_backend: true
+
+publish_mode: editorial_workflow
+media_folder: public/images/uploads
+public_folder: /images/uploads
+locale: th
+
+collections:
+  - name: site
+    label: "ตั้งค่าเว็บไซต์ / Site settings"
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: "ข้อมูลติดต่อ เวลาเปิด และตัวเลือก / Contact, hours and options"
+        file: content/settings.json
+        format: json
+        fields:
+          - { label: "ชื่อร้าน / Café name", name: siteName, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "ชื่อชุมชน / Community name", name: communityName, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "คำโปรย / Tagline", name: tagline, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+          - { label: "ที่ตั้ง (สั้น) / Location (short)", name: location, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "ที่อยู่ / Address", name: address, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+          - { label: "เบอร์โทร (แสดงผล) / Phone (as shown)", name: phoneDisplay, widget: string }
+          - { label: "เบอร์โทร (สากล) / Phone (international, e.g. +66621166822)", name: phoneIntl, widget: string }
+          - { label: "อีเมล / Email", name: email, widget: string }
+          - label: "เวลาเปิด / Opening hours"
+            name: hours
+            widget: list
+            summary: "{{fields.days.en}} {{fields.open}}–{{fields.close}}"
+            fields:
+              - { label: "วัน / Days", name: days, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+              - { label: "เปิด / Opens (HH:MM)", name: open, widget: string }
+              - { label: "ปิด / Closes (HH:MM)", name: close, widget: string }
+          - label: "แผนที่ / Map"
+            name: map
+            widget: object
+            fields:
+              - { label: "คำค้นหา / Search text", name: query, widget: string }
+              - { label: "ละติจูด / Latitude (optional)", name: lat, widget: string, required: false }
+              - { label: "ลองจิจูด / Longitude (optional)", name: lng, widget: string, required: false }
+              - { label: "ยืนยันหมุดแล้ว / Pin verified", name: verified, widget: boolean }
+          - label: "โซเชียล / Social links"
+            name: social
+            widget: object
+            fields:
+              - { label: "Facebook ลำพญากลางบ้านฉัน (หลัก / main)", name: communityFacebook, widget: string }
+              - { label: "Facebook ธนิสราฟาร์ม (รอง / secondary)", name: cafeFacebook, widget: string }
+              - { label: "LINE link (เว้นว่างเพื่อซ่อน / leave empty to hide)", name: line, widget: string, required: false }
+              - { label: "Messenger link (เว้นว่างเพื่อซ่อน / leave empty to hide)", name: messenger, widget: string, required: false }
+          - label: "ร้านค้า / Shop"
+            name: shopMode
+            widget: select
+            options:
+              - { label: "ซ่อน / Hidden", value: hidden }
+              - { label: "เร็ว ๆ นี้ / Coming soon", value: coming-soon }
+              - { label: "แสดงสินค้า (ตัวอย่าง) / Show products (preview)", value: preview }
+          - { label: "แสดงปฏิทินวันว่าง / Show availability calendar", name: showAvailability, widget: boolean }
+          - { label: "แสดงแถบฉบับร่าง / Show draft banner", name: draftBanner, widget: boolean }
+          - { label: "ซ่อนจาก Google / Hide from search engines", name: noindex, widget: boolean }
+
+      - name: home
+        label: "หน้าแรก / Home page"
+        file: content/home.json
+        format: json
+        fields:
+          - { label: "หัวข้อหลัก / Headline", name: heroTitle, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "ข้อความ / Text", name: heroText, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+          - label: "รูปหลัก / Main photo"
+            name: heroImage
+            widget: object
+            fields:
+              - { label: "รูป / Photo", name: src, widget: image }
+              - { label: "คำอธิบายรูป / Photo description", name: alt, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "คำอธิบายปุ่มคาเฟ่ / Café button text", name: cafeRoute, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "คำอธิบายปุ่มเที่ยว / Explore button text", name: exploreRoute, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+
+      - name: cafe
+        label: "หน้าคาเฟ่ / Café page"
+        file: content/cafe.json
+        format: json
+        fields:
+          - { label: "แนะนำ / Introduction", name: intro, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+          - label: "รูปภาพ / Photos"
+            name: photos
+            widget: list
+            fields:
+              - { label: "รูป / Photo", name: src, widget: image }
+              - { label: "คำอธิบายรูป / Photo description", name: alt, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "การเดินทาง / Directions", name: directions, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+
+      - name: menu
+        label: "เมนู / Menu"
+        file: content/menu.json
+        format: json
+        fields:
+          - { label: "หมายเหตุ / Note", name: note, widget: object, fields: [{ label: "ไทย", name: th, widget: string, required: false }, { label: "English", name: en, widget: string, required: false }] }
+          - label: "หมวด / Sections"
+            name: sections
+            widget: list
+            summary: "{{fields.title.th}} / {{fields.title.en}}"
+            fields:
+              - { label: "ชื่อหมวด / Section name", name: title, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+              - label: "รายการ / Items"
+                name: items
+                widget: list
+                summary: "{{fields.name.th}} – {{fields.price}}"
+                fields:
+                  - { label: "ชื่อ / Name", name: name, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+                  - { label: "รายละเอียด / Description", name: description, widget: object, fields: [{ label: "ไทย", name: th, widget: string, required: false }, { label: "English", name: en, widget: string, required: false }] }
+                  - { label: "ราคา (บาท) / Price (THB)", name: price, widget: number, value_type: int, required: false }
+                  - { label: "แสดงบนเว็บ / Published", name: published, widget: boolean, default: true }
+
+      - name: availability
+        label: "วันว่าง / Availability"
+        file: content/availability.json
+        format: json
+        fields:
+          - { label: "อัปเดตเมื่อ / Updated", name: updated, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+          - { label: "หมายเหตุ / Note", name: note, widget: object, fields: [{ label: "ไทย", name: th, widget: string, required: false }, { label: "English", name: en, widget: string, required: false }] }
+          - label: "แคมป์ปิ้ง: วันที่เหลือน้อย/ไม่ว่าง / Camping: limited or unavailable dates"
+            name: camping
+            widget: list
+            summary: "{{fields.date}} – {{fields.status}}"
+            fields: &availability_fields
+              - { label: "วันที่ / Date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "สถานะ / Status", name: status, widget: select, options: [{ label: "เหลือน้อย / Limited", value: limited }, { label: "ไม่ว่าง / Unavailable", value: unavailable }] }
+              - { label: "หมายเหตุ / Note", name: note, widget: object, required: false, fields: [{ label: "ไทย", name: th, widget: string, required: false }, { label: "English", name: en, widget: string, required: false }] }
+          - { label: "โฮมสเตย์: วันที่เหลือน้อย/ไม่ว่าง / Homestay: limited or unavailable dates", name: homestay, widget: list, summary: "{{fields.date}} – {{fields.status}}", fields: *availability_fields }
+          - { label: "ทริปนำเที่ยว: วันที่เหลือน้อย/ไม่ว่าง / Guided trips: limited or unavailable dates", name: trips, widget: list, summary: "{{fields.date}} – {{fields.status}}", fields: *availability_fields }
+
+      - name: privacy
+        label: "นโยบายความเป็นส่วนตัว / Privacy policy"
+        file: content/pages/privacy.json
+        format: json
+        fields: &policy_fields
+          - { label: "แก้ไขล่าสุด / Last updated", name: updated, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+          - { label: "หัวข้อ / Title", name: title, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "เนื้อหา (เว้นบรรทัดเพื่อขึ้นย่อหน้าใหม่) / Text (blank line = new paragraph)", name: body, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+      - name: booking-policy
+        label: "เงื่อนไขการจอง / Booking policy"
+        file: content/pages/booking-policy.json
+        format: json
+        fields: *policy_fields
+
+  - name: stay
+    label: "ที่พัก / Stay"
+    editor: { preview: false }
+    files:
+      - name: camping
+        label: "แคมป์ปิ้ง / Camping"
+        file: content/stay/camping.json
+        format: json
+        fields: &stay_fields
+          - { label: "ID", name: id, widget: hidden }
+          - { label: "แสดงบนเว็บ / Published", name: published, widget: boolean, default: true }
+          - { label: "ชื่อ / Name", name: title, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "สรุปสั้น / Short summary", name: summary, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "รายละเอียด / Description", name: description, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+          - label: "รูปภาพ / Photos"
+            name: photos
+            widget: list
+            fields:
+              - { label: "รูป / Photo", name: src, widget: image }
+              - { label: "คำอธิบายรูป / Photo description", name: alt, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - label: "รองรับ / Capacity"
+            name: capacity
+            widget: object
+            fields:
+              - { label: "จำนวน (เต็นท์หรือห้อง) / Number of pitches or rooms", name: units, widget: number, value_type: int, min: 1 }
+              - { label: "ข้อความ / Label", name: label, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - label: "สิ่งอำนวยความสะดวก / Facilities"
+            name: facilities
+            widget: list
+            summary: "{{fields.th}}"
+            fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }]
+          - label: "ราคา / Rate"
+            name: rate
+            widget: object
+            fields:
+              - { label: "ราคา (บาท, เว้นว่างถ้ายังไม่ยืนยัน) / Rate in THB (empty if not confirmed)", name: amount, widget: number, value_type: int, required: false }
+              - { label: "หน่วย / Per", name: unit, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+              - { label: "ข้อความเมื่อไม่มีราคา / Text when there is no rate", name: note, widget: object, fields: [{ label: "ไทย", name: th, widget: string, required: false }, { label: "English", name: en, widget: string, required: false }] }
+          - { label: "เวลาเช็กอิน / Arrival time", name: checkIn, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "เวลาเช็กเอาต์ / Departure time", name: checkOut, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+          - { label: "ข้อความรอยืนยัน (เว้นว่างเพื่อซ่อน) / To-confirm note (empty to hide)", name: toConfirm, widget: object, fields: [{ label: "ไทย", name: th, widget: text, required: false }, { label: "English", name: en, widget: text, required: false }] }
+      - name: homestay
+        label: "โฮมสเตย์ / Homestay"
+        file: content/stay/homestay.json
+        format: json
+        fields: *stay_fields
+
+  - name: trips
+    label: "ทริปนำเที่ยว / Guided trips"
+    folder: content/trips
+    format: json
+    extension: json
+    create: true
+    identifier_field: slug
+    slug: "{{fields.slug}}"
+    summary: "ทริป {{fields.code}}: {{fields.title.th}}"
+    sortable_fields: [order, code]
+    editor: { preview: false }
+    fields:
+      - { label: "ชื่อในลิงก์ (a-z และ -) / URL name", name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "a-z, 0-9 and - only"] }
+      - { label: "รหัสทริป / Trip code (A, B, C...)", name: code, widget: string }
+      - { label: "ลำดับ / Order", name: order, widget: number, value_type: int }
+      - { label: "แสดงบนเว็บ / Published", name: published, widget: boolean, default: true }
+      - { label: "ชื่อทริป / Trip name", name: title, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - { label: "สรุปสั้น / Short summary", name: summary, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - { label: "รายละเอียด / Description", name: description, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+      - { label: "ราคาต่อคน (บาท) / Price per person (THB)", name: pricePerPerson, widget: number, value_type: int }
+      - { label: "ขั้นต่ำ (คน) / Minimum group", name: minGroup, widget: number, value_type: int, default: 4 }
+      - { label: "สูงสุด (คน, ไม่บังคับ) / Maximum group (optional)", name: maxGroup, widget: number, value_type: int, required: false }
+      - label: "ราคารวม / Included"
+        name: inclusions
+        widget: list
+        summary: "{{fields.th}}"
+        fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }]
+      - { label: "จุดนัดพบ / Meeting point", name: meetingPoint, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - { label: "ระยะเวลา / Duration", name: duration, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - { label: "เวลาออกเดินทาง / Departure times", name: departureTimes, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - { label: "ช่วงเวลาและฤดูกาล / Availability and season", name: availability, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+      - { label: "ข้อควรรู้ / Good to know", name: suitability, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+      - label: "รูปภาพ / Photos"
+        name: photos
+        widget: list
+        fields:
+          - { label: "รูป / Photo", name: src, widget: image }
+          - { label: "คำอธิบายรูป / Photo description", name: alt, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - label: "อัปเดตเส้นทาง (น้ำตก ทางเข้า) / Route updates (water flow, access)"
+        name: notices
+        widget: list
+        required: false
+        summary: "{{fields.date}}: {{fields.text.th}}"
+        fields:
+          - { label: "วันที่ / Date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+          - { label: "แสดงบนเว็บ / Published", name: published, widget: boolean, default: true }
+          - { label: "ข้อความ / Text", name: text, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+
+  - name: stories
+    label: "เที่ยวลำพญากลาง: เรื่องเล่าและข่าว / Explore: stories and updates"
+    folder: content/stories
+    format: json
+    extension: json
+    create: true
+    identifier_field: slug
+    slug: "{{fields.slug}}"
+    summary: "{{fields.date}} – {{fields.title.th}}"
+    sortable_fields: [date]
+    editor: { preview: false }
+    fields:
+      - { label: "ชื่อในลิงก์ (a-z และ -) / URL name", name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "a-z, 0-9 and - only"] }
+      - { label: "วันที่ / Date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "แสดงบนเว็บ / Published", name: published, widget: boolean, default: true }
+      - { label: "ประเภท / Type", name: kind, widget: select, options: [{ label: "เรื่องเล่า / Story", value: story }, { label: "อัปเดตตามฤดูกาล / Seasonal update", value: update }, { label: "ข้อมูลผู้มาเยือน / Visitor info", value: info }] }
+      - { label: "หัวข้อ / Title", name: title, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - { label: "สรุปสั้น / Short summary", name: excerpt, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+      - { label: "เนื้อหา (เว้นบรรทัดเพื่อขึ้นย่อหน้าใหม่) / Text (blank line = new paragraph)", name: body, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+      - label: "รูป / Photo"
+        name: photo
+        widget: object
+        fields:
+          - { label: "รูป / Photo", name: src, widget: image }
+          - { label: "คำอธิบายรูป / Photo description", name: alt, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - { label: "ทริปที่เกี่ยวข้อง / Related trips", name: relatedTrips, widget: relation, collection: trips, search_fields: [title.th, title.en, code], value_field: slug, display_fields: ["{{code}}: {{title.th}}"], multiple: true, required: false }
+
+  - name: products
+    label: "ร้านค้า: สินค้า / Shop: products"
+    folder: content/products
+    format: json
+    extension: json
+    create: true
+    identifier_field: slug
+    slug: "{{fields.slug}}"
+    summary: "{{fields.name.th}} – {{fields.price}} บาท"
+    editor: { preview: false }
+    fields:
+      - { label: "ชื่อในลิงก์ (a-z และ -) / URL name", name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "a-z, 0-9 and - only"] }
+      - { label: "แสดงบนเว็บ / Published", name: published, widget: boolean, default: true }
+      - { label: "ลำดับ / Order", name: order, widget: number, value_type: int, default: 1 }
+      - { label: "ชื่อสินค้า / Product name", name: name, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
+      - { label: "รายละเอียด / Description", name: description, widget: object, fields: [{ label: "ไทย", name: th, widget: text }, { label: "English", name: en, widget: text }] }
+      - { label: "ราคา (บาท) / Price (THB)", name: price, widget: number, value_type: int }
+      - { label: "สต็อก / Stock", name: stock, widget: select, options: [{ label: "มีสินค้า / In stock", value: in-stock }, { label: "เหลือน้อย / Low", value: low }, { label: "หมด / Out of stock", value: out }] }
+      - { label: "การรับสินค้า / Fulfilment", name: fulfilment, widget: select, options: [{ label: "รับที่คาเฟ่ / Collect at café", value: collect }, { label: "จัดส่ง / Delivery", value: delivery }, { label: "ทั้งสองแบบ / Both", value: both }] }
+      - label: "รูป / Photo"
+        name: photo
+        widget: object
+        fields:
+          - { label: "รูป / Photo", name: src, widget: image }
+          - { label: "คำอธิบายรูป / Photo description", name: alt, widget: object, fields: [{ label: "ไทย", name: th, widget: string }, { label: "English", name: en, widget: string }] }
