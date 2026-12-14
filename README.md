@@ -2,84 +2,100 @@
 
 A mobile-first, bilingual (Thai first, full English) website for the café, camping, homestay and guided local trips in Lamphayaklang, Muak Lek, Saraburi. It is built from the website brief prepared for Khun Thanon.
 
-**Status: private draft.** Prices, photos, menu, capacity, facilities and some Thai place-name spellings are sample or draft content awaiting the owner's confirmation (see [Before launch](#before-launch)). The draft banner and `noindex` are on.
+**Status: private draft.** Prices, photos, menu, capacity, facilities and some Thai place-name spellings are sample or draft content awaiting the owner's confirmation (see [Before launch](#before-launch)). Search engines are kept out (`SITE_NOINDEX`) until launch.
 
-## Pages
+## How it works
 
-| Route | What it is |
+The site runs on [PapaCMS](https://github.com/benhur1337/papa-cms), a lightweight, agent-first CMS. Every page is a JSON document (a tree of blocks) stored in Postgres and rendered by one catch-all route. There are no route files per page. Pages can be changed two ways:
+
+- **In the admin** at `/admin`: a drag-and-drop page editor, a form builder, booking submissions, and the logo.
+- **By an agent**, which designs pages as documents and seeds them. See [`SKILLS.md`](SKILLS.md).
+
+The site is Thai first with a full English copy. Every page exists twice, under `/th/...` and `/en/...`, and the language chip in the header switches between them. `/` opens `/th`.
+
+| Page | Slugs |
 | --- | --- |
-| `/th`, `/en` | Home: valley photo, two routes (Visit tanisaraCafe / Explore Lamphayaklang), Café / Stay / Guided trips cards, Book |
-| `/[lang]/cafe` | Menu, opening hours, photos, directions, map and contact, with links to Stay and Trips |
-| `/[lang]/stay` | One page with separate Camping (`#camping`) and Homestay (`#homestay`) sections, each with a preselected booking link |
-| `/[lang]/trips`, `/[lang]/trips/[slug]` | Trip cards and detail pages: price, minimum group, inclusions, meeting point, duration, season notes and dated route updates |
-| `/[lang]/explore`, `/[lang]/explore/[slug]` | Lamphayaklang Country stories, seasonal updates and visitor info, linked to related trips |
-| `/[lang]/book` | Booking request: Camping, Homestay or Trip A/B/C (preselected with `?item=`), optional availability calendar |
-| `/[lang]/shop` | Shop: hidden, "coming soon", or a product preview (no checkout yet) |
-| `/[lang]/contact` | Click-to-call, email, Facebook (Lamphayaklang Country first, café page second), hours, map |
-| `/[lang]/privacy`, `/[lang]/booking-policy` | Policies linked from the footer |
-| `/admin` | Content editor (Decap CMS) |
-
-Visiting a path without a language (for example `/stay`) redirects to the Thai version. The language switch in the header keeps you on the same page, and keeps a preselected booking.
+| Home | `/th`, `/en` |
+| Café: menu, hours, directions, contact | `/[lang]/cafe` |
+| Stay: camping and homestay | `/[lang]/stay` |
+| Guided trips and trip details, with route notices | `/[lang]/trips`, `/[lang]/trips/<trip>` |
+| Explore Lamphayaklang: stories, updates, visitor info | `/[lang]/explore`, `/[lang]/explore/<story>` |
+| Booking request form | `/[lang]/book` |
+| Shop preview, contact, policies | `/[lang]/shop`, `/[lang]/contact`, `/[lang]/privacy`, `/[lang]/booking-policy` |
+| Content editor | `/admin` |
 
 ## Running it
 
-Requires Node.js 20 or newer.
+You need Node.js 20 or newer and a Postgres database. In production that's a free [Neon](https://neon.tech) project; locally, any Postgres works.
 
 ```bash
 npm install
 ```
 
 ```bash
+cp .env.example .env
+```
+
+Fill in `DATABASE_URL`, `PAPACMS_USERNAME`, `PAPACMS_PASSWORD` and `SESSION_SECRET` in `.env`. Then create the tables:
+
+```bash
+npx drizzle-kit migrate
+```
+
+Load the site's pages, header, footer and booking forms in both languages:
+
+```bash
+npm run seed
+```
+
+Start the site:
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000. In development, booking requests are printed in the terminal instead of being emailed.
+Open http://localhost:3000 for the site, and http://localhost:3000/admin to sign in.
 
-```bash
-npm run build && npm start
-```
+`npm run seed` rebuilds pages from [`seed/content`](seed/content). It **overwrites** pages with the same slugs, so after launch only re-seed deliberately.
+
+## Editing content (`/admin`)
+
+- **Pages.** Click a page in the dashboard to open the visual editor. You can edit text, swap photos (with `UPLOADTHING_TOKEN` set), and add or move blocks. Each language is its own page, so change both `/th/...` and `/en/...`.
+- **Booking requests.** Dashboard → Forms → the submission count opens every request. Each request is also emailed to `BOOKING_TO` if SMTP is set up.
+- **Logo.** Dashboard → Branding.
+- **Header and footer.** These aren't editable in the admin. Describe the change to the agent (see `SKILLS.md`).
+
+To make new pages match the design, use the recipes in `SKILLS.md`. For example, a heading at weight 400 becomes the serif title, and a button on the page colour with no border becomes a text link.
 
 ## Booking requests
 
-The form posts to `/api/booking`. The handler validates the request again on the server, then emails it to the booking inbox. The email is bilingual and includes all the details; its Reply-To is the guest's address when they gave an email. The guest sees a bilingual acknowledgement that confirmation will follow. Khun Thanon confirms availability and any payment or deposit directly.
-
-Copy `.env.example` to `.env.local` (or set the same variables in the hosting dashboard) and fill in the SMTP account and `BOOKING_TO`. With Gmail, use an App Password. In production, if email is not configured or sending fails, the guest is shown an error with the phone number. A request is never silently dropped.
-
-Group sizes below a trip's minimum are accepted, and the email marks them as below the minimum, because the brief asks to invite smaller groups to enquire.
-
-## Editing content
-
-All content is JSON in [`content/`](content), and every text field has a `th` and an `en` value:
-
-- `settings.json`: names, phone, email, opening hours, map pin, social links (LINE / Messenger appear only when filled in), shop mode (`hidden`, `coming-soon`, `preview`), availability calendar on/off, draft banner, `noindex`
-- `home.json`, `cafe.json`, `menu.json`
-- `stay/camping.json`, `stay/homestay.json`: photos, capacity (number of pitches or rooms), facilities, rates (leave `amount` empty until confirmed), arrival and departure times
-- `trips/*.json`: one file per trip, including dated route notices (waterfall flow, access)
-- `stories/*.json`: Explore Lamphayaklang posts, with `relatedTrips`
-- `products/*.json`: shop items with stock status and fulfilment (`collect`, `delivery`, `both`)
-- `availability.json`: owner-maintained limited or unavailable dates, kept separately for camping, homestay and trips
-- `pages/*.json`: privacy and booking policies
-
-Trips, stories, products, menu items and route notices each have a `published` switch.
-
-### Content editor login (`/admin`)
-
-`/admin` runs [Decap CMS](https://decapcms.org) with Thai and English boxes for every field. Changes go through a Draft, In review, Ready workflow before they are published. Publishing commits to this repository, and the host then rebuilds the site.
-
-- **Locally:** run `npx decap-server` alongside `npm run dev`, then open http://localhost:3000/admin.
-- **On the live site:** Decap needs a GitHub OAuth app and a small OAuth proxy (for example a Netlify site with GitHub auth, or a Cloudflare Worker such as `decap-proxy`). Set its URL as `base_url` in [`public/admin/config.yml`](public/admin/config.yml). Khun Thanon's GitHub account needs write access to the repository. The `branch` setting there is `main`.
-
-### Photos
-
-Photos uploaded through the editor go to `public/images/uploads`. JPEG and WebP photos are resized and compressed automatically (AVIF/WebP) by `next/image`. Every photo has a Thai and an English description, used as alt text. The illustrations in `public/images/placeholders` stand in until real photos are supplied.
+The booking page uses a CMS form, one in Thai and one in English. The server checks required fields, the email format and the menu choices. Each request is **saved to the database first**, so it is never lost, and then emailed to the booking inbox with Reply-To set to the guest's email. Without SMTP, requests are still saved and appear in the dashboard. Khun Thanon confirms availability and any payment or deposit directly.
 
 ## Design
 
-The draft palette comes from the valley itself: mist `#eef1ec`, valley green `#1f3b2d`, peacock teal `#0e6e73` (used only for actions), rice-straw `#e2b93b` (limited availability) and laterite `#9a3b1f` (unavailable and route notices). Headings use Mitr and body text uses Anuphan, both with full Thai support. The recurring device is the outline of the limestone hills, which cuts the bottom of the hero photo and the top of the footer. The logo is a text wordmark until a logo is confirmed. Palette and logo are to be confirmed with Khun Thanon.
+The look comes from two references, MUJI and Aesop:
+
+- **The page.** Cream paper (`#fffef2`) with warm graphite ink (`#3c3c43`), and bands of warm taupe (`#f7ecdd`) and graphite (`#242424`).
+- **Type.** One neutral grotesque (Helvetica/Arial, with Noto Sans Thai) at weight 400 and 700 only. Each page title is the single serif moment (Optima, with Noto Serif Thai).
+- **Colour.** One brand red (`#7f0019`), used only for the wordmark chip, notices and "sold out".
+- **Shapes.** Square buttons and fields, photos at 2px corners, pill chips. Hairlines instead of shadows.
+- **Footer.** Light, never inverted.
+- **Phones.** Product rows of four stay two-up.
+
+The photography carries the warmth. Tokens and recipes are in [`SKILLS.md`](SKILLS.md) and [`src/app/globals.css`](src/app/globals.css). The palette and the text wordmark are to be confirmed with Khun Thanon.
 
 ## Tech
 
-Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4 and TypeScript. Pages are prerendered for both languages; `/[lang]/book` streams the preselected form. Email is sent with Nodemailer. Each language has its own titles, descriptions, and `hreflang` alternates, and there is a sitemap at `/sitemap.xml`.
+- Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript.
+- `papacms-core` for the content schema, tables and renderer; `papacms-auth` for the admin session.
+- Drizzle ORM on Postgres: Neon over HTTP in production, node-postgres locally.
+- UploadThing for media and Nodemailer for booking emails.
+
+Pages render per request from the database. Each language has its own titles, descriptions and `hreflang` alternates, and the sitemap at `/sitemap.xml` is built from the pages table.
+
+## Deploy
+
+On Vercel, import the repository and set the variables from `.env.example`: `DATABASE_URL`, `PAPACMS_USERNAME`, `PAPACMS_PASSWORD`, `SESSION_SECRET`, `UPLOADTHING_TOKEN`, `NEXT_PUBLIC_SITE_URL`, `SITE_NOINDEX`, and the SMTP/`BOOKING_*` variables. Run the migration and the seed against the production database once.
 
 ## Before launch
 
@@ -87,12 +103,11 @@ From the brief's owner decisions, still open:
 
 - [ ] Final bilingual naming, logo, palette, approved photos, menu and prices
 - [ ] Thai spellings of the trip places: น้ำตกซับไทร, ภูวินแคมป์, ผาสายงาม
-- [ ] Verified map pin: set `map.lat`/`map.lng` in `settings.json` and `map.verified: true`
+- [ ] Verified map pin: set `map.lat`/`map.lng` in `seed/content/settings.json` and `map.verified: true`, then re-seed (or edit the map buttons in `/admin`)
 - [ ] Booking inbox and public contact details; whether LINE or Messenger should be a prominent action
 - [ ] Camping and homestay rates, room occupancy, number of pitches, facilities, arrival and departure times, booking and cancellation terms (then update `pages/booking-policy.json`)
 - [ ] Trip prices, meeting points, duration, departure times, maximum group size, suitability
-- [ ] Whether to keep the owner-managed availability calendar (`showAvailability`)
 - [ ] Shop at launch: `hidden` or `coming-soon` (currently `preview`)
-- [ ] Domain and hosting; set `NEXT_PUBLIC_SITE_URL`, SMTP variables, and the CMS OAuth proxy
-- [ ] At launch: turn off `draftBanner` and `noindex`, remove the sample stories, products and availability
+- [ ] Domain and hosting: a Neon database, `NEXT_PUBLIC_SITE_URL`, admin login, UploadThing and SMTP variables
+- [ ] At launch: set `SITE_NOINDEX=false`, remove the sample stories, products and notices
 - [ ] Test a homestay, a camping and a guided-trip request end to end in both languages, plus the map and call links, on a phone

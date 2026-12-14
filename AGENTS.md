@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# CMS content tasks
+
+This site runs on PapaCMS (`papacms-core` + `papacms-auth`): every public page is a JSON block document in Postgres, rendered by one catch-all route. If a task involves creating, designing, or changing page content, read `SKILLS.md` first. It covers routing, the Thai/English page sets, chrome documents, the design recipes, and seeding. The block schema itself is in `node_modules/papacms-core/SKILLS.md`. Seed pages into the database (`npm run seed`); don't hand-drive the visual editor UI.

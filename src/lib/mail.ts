@@ -1,34 +1,62 @@
 import "server-only";
 import nodemailer from "nodemailer";
-
-export type MailMessage = {
-  subject: string;
-  text: string;
-  html: string;
-  replyTo?: string;
-};
-
-export type MailResult = { delivered: true } | { delivered: false; reason: "not-configured" | "send-failed" };
+import type { FormSubmissionData } from "papacms-core";
 
 /**
- * Sends booking requests to the owner's inbox over SMTP.
- * Configure with the SMTP_* and BOOKING_* environment variables (see .env.example).
- * Without configuration, requests are logged to the server console in development
- * and refused in production, so a request is never silently lost.
+ * Emails each form submission (booking requests) to the owner's inbox.
+ * Configure with the SMTP_* and BOOKING_* environment variables (see
+ * .env.example). Submissions are always stored in the database first, so
+ * without email configured they are still in the dashboard; here they are
+ * only logged.
  */
-export function mailConfigured(): boolean {
+function mailConfigured(): boolean {
   return Boolean(process.env.SMTP_HOST && process.env.BOOKING_TO);
 }
 
-export async function sendBookingMail(message: MailMessage): Promise<MailResult> {
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function display(value: string | boolean): string {
+  if (value === true) return "✓";
+  if (value === false) return "–";
+  return value || "–";
+}
+
+export async function notifySubmission(formName: string, data: FormSubmissionData): Promise<void> {
+  const rows = Object.entries(data);
+  const subject = `คำขอใหม่ / New request: ${formName}`;
+  const text = [
+    `${formName}`,
+    "",
+    ...rows.map(([label, value]) => `${label}: ${display(value)}`),
+    "",
+    "ดูคำขอทั้งหมดได้ที่ /admin/dashboard · All requests are in /admin/dashboard",
+  ].join("\n");
+
   if (!mailConfigured()) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[booking] SMTP not configured; request logged instead of emailed:\n" + message.text);
-      return { delivered: true };
-    }
-    console.error("[booking] SMTP_HOST and BOOKING_TO must be set to deliver booking requests.");
-    return { delivered: false, reason: "not-configured" };
+    console.info(`[forms] Email not configured; submission stored in the database:\n${text}`);
+    return;
   }
+
+  const html = `<h2 style="font-family:Helvetica,Arial,sans-serif">${escapeHtml(formName)}</h2>
+<table style="font-family:Helvetica,Arial,sans-serif;border-collapse:collapse">
+${rows
+  .map(
+    ([label, value]) =>
+      `<tr><th align="left" style="padding:6px 12px 6px 0;border-bottom:1px solid #c4c4c6">${escapeHtml(label)}</th><td style="padding:6px 0;border-bottom:1px solid #c4c4c6;white-space:pre-line">${escapeHtml(display(value))}</td></tr>`,
+  )
+  .join("\n")}
+</table>`;
+
+  // Reply straight to the guest when they gave an email address.
+  const replyTo = rows
+    .map(([, value]) => (typeof value === "string" ? value : ""))
+    .find((value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
 
   const port = Number(process.env.SMTP_PORT || 587);
   const transport = nodemailer.createTransport({
@@ -42,14 +70,13 @@ export async function sendBookingMail(message: MailMessage): Promise<MailResult>
     await transport.sendMail({
       from: process.env.BOOKING_FROM || process.env.SMTP_USER,
       to: process.env.BOOKING_TO,
-      replyTo: message.replyTo,
-      subject: message.subject,
-      text: message.text,
-      html: message.html,
+      replyTo,
+      subject,
+      text,
+      html,
     });
-    return { delivered: true };
-  } catch (err) {
-    console.error("[booking] Failed to send booking email", err);
-    return { delivered: false, reason: "send-failed" };
+  } catch (error) {
+    // Already stored; the owner still sees it in the dashboard.
+    console.error("[forms] Submission stored, but the notification email failed", error);
   }
 }

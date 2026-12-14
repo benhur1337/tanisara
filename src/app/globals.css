@@ -1,87 +1,70 @@
 @import "tailwindcss";
+/* Behaviour for the classes PageRenderer emits (.cms-canvas, .cms-row,
+   .cms-button). tanisara's palette and type layer on top, below. */
+@import "papacms-core/papacms.css";
+
+/* The renderer's own utility classes live in node_modules, which Tailwind
+   does not scan by default. */
+@source "../../node_modules/papacms-core/src";
 
 /*
- * Draft palette, taken from the valley itself (to confirm with Khun Thanon):
- * mist     – morning mist over Muak Lek, the page background
- * valley   – deep hillside green, for headings and the footer
- * peacock  – peacock-neck teal, used only for actions (Book, links)
- * straw    – rice-straw yellow, "limited" availability and small highlights
- * laterite – red soil, "unavailable" and route notices
+ * tanisara design system — a paper catalogue for a valley café.
+ *
+ * Drawn from two references (see README "Design"):
+ *   MUJI  — one neutral grotesque at 400/700 only, warm graphite ink, a single
+ *           brand red kept for the wordmark and notices, square chrome with
+ *           pill chips, two columns kept on phones.
+ *   Aesop — cream paper canvas, ink used as the hairline, a graphite primary
+ *           button, warm-taupe bands, and exactly one humanist display serif
+ *           moment per page.
+ * Photography carries the warmth. No shadows, no gradients, no soft corners.
  */
 @theme {
-  --color-mist: #eef1ec;
-  --color-paper: #f9fbf7;
-  --color-line: #c9d3ca;
-  --color-ink: #17261d;
-  --color-muted: #4b5a50;
-  --color-valley: #1f3b2d;
-  --color-valley-soft: #dfe8df;
-  --color-peacock: #0e6e73;
-  --color-peacock-dark: #0a5559;
-  --color-peacock-soft: #d5eaea;
-  --color-straw: #e2b93b;
-  --color-straw-soft: #f7ebc0;
-  --color-laterite: #9a3b1f;
-  --color-laterite-soft: #f3dcd3;
+  /* Surfaces */
+  --color-canvas: #fffef2;
+  --color-taupe: #f7ecdd;
+  --color-panel: #242424;
+  /* Ink */
+  --color-ink: #3c3c43;
+  --color-ink-deep: #1d1d1f;
+  --color-ink-mid: #666666;
+  --color-ink-faint: #8f8f8f;
+  --color-on-ink: #fffef2;
+  /* Rules */
+  --color-hairline: #c4c4c6;
+  --color-hairline-soft: #e0ddd2;
+  /* The one brand voltage */
+  --color-mark: #7f0019;
 
-  --font-sans: var(--font-anuphan), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-mitr), var(--font-anuphan), ui-sans-serif, sans-serif;
+  --radius-card: 2px;
+
+  --font-sans: Helvetica, Arial, var(--font-thai-sans), sans-serif;
+  --font-display: Optima, "Optima nova", Candara, var(--font-thai-serif), serif;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
   }
 
   body {
-    @apply bg-mist text-ink font-sans antialiased;
-    font-size: 1.0625rem;
-    /* Thai stacks tone marks above and vowels below: it needs a taller line. */
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Thai stacks tone marks above and vowels below: give it a taller line. */
+  :lang(th) body {
     line-height: 1.7;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-display text-valley;
-    font-weight: 500;
-    line-height: 1.3;
-    text-wrap: balance;
-  }
-
-  /* Thai has no spaces between words, so balancing can split compound words
-     (นก|ยูง). Let Thai headings wrap normally instead. */
-  :lang(th) :is(h1, h2, h3, h4) {
-    text-wrap: wrap;
-  }
-
-  h1 {
-    font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
-    line-height: 1.2;
-  }
-
-  h2 {
-    font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
-  }
-
-  h3 {
-    font-size: 1.3rem;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  a {
-    text-underline-offset: 0.2em;
-  }
-
   :focus-visible {
-    outline: 3px solid var(--color-peacock);
+    outline: 2px solid var(--color-ink-deep);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -89,58 +72,224 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
 }
 
-/* The one action colour. Pill-shaped, like a painted roadside sign. */
-/* Actions are pill-shaped, like a painted roadside sign. Peacock teal is the one action colour. */
-@utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-display text-base font-medium no-underline transition-colors;
+/* ------------------------------------------------------------------------
+ * Public canvas: how CMS blocks read on the page.
+ *
+ * Blocks carry inline styles (size, weight, colour, border) authored in the
+ * editor. These rules add what blocks cannot express — line height, the
+ * display serif, surfaces, compact pills — keyed on documented prop values,
+ * so an editor gets them by choosing those values. See SKILLS.md "Recipes".
+ * Unlayered on purpose: they sit above Tailwind's utilities.
+ * --------------------------------------------------------------------- */
+
+.cms-canvas {
+  font-family: var(--font-sans);
 }
 
-@utility btn-primary {
-  @apply btn bg-peacock text-white hover:bg-peacock-dark;
+.cms-canvas h1 {
+  line-height: 1.3;
+  letter-spacing: 0.25px;
+  text-wrap: balance;
 }
 
-@utility btn-secondary {
-  @apply btn border-2 border-valley bg-transparent text-valley hover:bg-valley hover:text-mist;
+/* Thai has no spaces between words: balancing can split compounds. */
+.cms-canvas:lang(th) h1 {
+  text-wrap: wrap;
+  line-height: 1.45;
 }
 
-@utility btn-light {
-  @apply btn bg-mist text-valley hover:bg-white;
-}
-
-@utility link {
-  @apply font-medium text-peacock underline decoration-2 decoration-peacock/40 hover:decoration-peacock;
-}
-
-@utility measure {
+.cms-canvas p {
   max-width: 68ch;
+  text-wrap: pretty;
+  /* Line breaks typed in the editor (addresses, hours, lists) are kept. */
+  white-space: pre-line;
 }
 
-@utility field-label {
-  @apply mb-1.5 block font-display font-medium text-valley;
+/* Recipe — display serif. A heading at weight 400 is the page's one
+   humanist display moment (Aesop's "New and notable"). Every other heading
+   is the grotesque at 700. */
+.cms-canvas h1[style*="font-weight:400"] {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: 0;
 }
 
-@utility field-input {
-  @apply block min-h-12 w-full rounded-lg border-2 border-line bg-white px-3.5 py-2 text-ink;
-  &:focus-visible {
-    @apply border-peacock;
-    outline-offset: 1px;
+.cms-canvas:lang(th) h1[style*="font-weight:400"] {
+  line-height: 1.4;
+}
+
+/* Recipe — surfaces. Containers have no background prop, so a container or
+   section whose border colour is a surface token (with a 0 width border)
+   paints as that surface. */
+.cms-canvas :is(section, div)[style*="border-color:#f7ecdd"] {
+  background-color: var(--color-taupe);
+}
+
+.cms-canvas :is(section, div)[style*="border-color:#242424"] {
+  background-color: var(--color-panel);
+  color: var(--color-on-ink);
+}
+
+/* Photographs: the 2px catalogue corner, and a quiet paper tone while
+   they load. */
+.cms-canvas img {
+  background-color: var(--color-taupe);
+}
+
+/* Buttons: square, graphite or outlined. The renderer sets colours; this
+   sets the label's line and the Aesop 13/24/12 padding. */
+.cms-canvas .cms-button {
+  padding: 13px 24px 12px !important;
+  line-height: 1.5;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+/* Recipe — text link. A button on the canvas colour with no border reads as
+   an underlined inline link, flush with the text above it. */
+.cms-canvas .cms-button[style*="background-color:#fffef2"][style*="border-width:0rem"],
+.cms-canvas .cms-button[style*="background-color:#f7ecdd"][style*="border-width:0rem"] {
+  padding: 2px 0 !important;
+  text-decoration: underline 1px !important;
+  text-underline-offset: 0.3em;
+  /* Only as wide as its label, even in a stretching column. */
+  align-self: flex-start;
+  width: fit-content;
+}
+
+/* Recipe — pill. Anything with a 9999px radius is a chip or badge: compact,
+   and only as wide as its label. */
+.cms-canvas [style*="border-radius:9999px"] {
+  width: fit-content;
+  padding: 3px 12px !important;
+  line-height: 1.4;
+}
+
+/* Recipe — notice. A bordered paragraph (1px) is a boxed note; it needs
+   room inside its rule. */
+.cms-canvas p[style*="border-width:1px"]:not([style*="border-radius:9999px"]) {
+  padding: 12px 16px;
+}
+
+/* MUJI keeps two columns on phones: rows of four or more tiles wrap to 2-up
+   instead of stacking to one. */
+@media (max-width: 767px) {
+  .cms-canvas .cms-row:has(> :nth-child(4)) {
+    flex-flow: row wrap;
   }
-  &[aria-invalid="true"] {
-    @apply border-laterite;
+
+  .cms-canvas .cms-row:has(> :nth-child(4)) > * {
+    flex: 1 1 calc(50% - 1rem);
   }
 }
 
-@utility field-hint {
-  @apply mt-1 text-sm text-muted;
+/* Forms (booking): square fields with an ink rule, graphite submit. */
+.cms-canvas form {
+  max-width: 40rem;
+  gap: 20px;
 }
 
-@utility field-error {
-  @apply mt-1 text-sm font-medium text-laterite;
+.cms-canvas form label > span {
+  color: var(--color-ink-deep);
+  font-weight: 700;
+  font-size: 14.4px;
+}
+
+.cms-canvas form :is(input:not([type="checkbox"]), select, textarea) {
+  border-radius: 0;
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-canvas);
+  color: var(--color-ink-deep);
+  font-size: 16px;
+  min-height: 44px;
+  padding: 8px 12px;
+  box-shadow: none;
+}
+
+.cms-canvas form :is(input, select, textarea):focus {
+  border-color: var(--color-ink-deep);
+  outline: 2px solid var(--color-ink-deep);
+  outline-offset: 1px;
+}
+
+.cms-canvas form input[type="checkbox"] {
+  accent-color: var(--color-ink-deep);
+}
+
+.cms-canvas form button[type="submit"] {
+  border-radius: 0;
+  background-color: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: 14.4px;
+  font-weight: 700;
+  padding: 13px 24px 12px;
+  min-height: 48px;
+}
+
+.cms-canvas form button[type="submit"]:hover {
+  background-color: var(--color-ink-deep);
+}
+
+.cms-canvas form ~ p,
+.cms-canvas form > p {
+  color: var(--color-mark);
+}
+
+/* The form's thank-you note. */
+.cms-canvas p.bg-emerald-50 {
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-deep);
+  padding: 16px;
+  font-size: 16px;
+}
+
+/* Gallery carousel arrows: square paper tabs, no shadow. */
+.cms-canvas button:is([aria-label="Previous image"], [aria-label="Next image"]) {
+  border-radius: 0;
+  box-shadow: none;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-deep);
+  height: 40px;
+  width: 40px;
+}
+
+/* ------------------------------------------------------------------------
+ * Site chrome
+ * --------------------------------------------------------------------- */
+
+@utility wordmark {
+  @apply inline-flex h-6 items-center bg-mark px-2 text-[14.4px] leading-none font-bold text-white;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-hairline px-3 py-1 text-[14px] leading-none text-ink transition-colors hover:border-ink-deep hover:text-ink-deep;
+}
+
+@utility btn-ink {
+  @apply inline-flex min-h-10 items-center justify-center bg-ink px-5 text-[14.4px] font-bold text-on-ink transition-colors hover:bg-ink-deep;
+}
+
+/* The footer document is authored on the canvas: links sit flush. */
+/* (.cms-canvas + [style] outranks the text-link recipe above.) */
+.site-footer.cms-canvas .cms-button[style] {
+  padding: 2px 0 !important;
+  text-decoration: none !important;
+}
+
+.site-footer.cms-canvas .cms-button[style]:hover {
+  text-decoration: underline 1px !important;
+  text-underline-offset: 0.3em;
+}
+
+.site-footer p {
+  max-width: none;
 }

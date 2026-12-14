@@ -1,0 +1,56 @@
+{
+  "siteName": {
+    "th": "ธนิสราฟาร์ม",
+    "en": "tanisaraCafe"
+  },
+  "communityName": {
+    "th": "ลำพญากลางบ้านฉัน",
+    "en": "Lamphayaklang Country"
+  },
+  "tagline": {
+    "th": "คาเฟ่ แคมป์ปิ้ง โฮมสเตย์ และทริปเที่ยวกับคนท้องถิ่น ในหุบเขาลำพญากลาง",
+    "en": "Café, camping, homestay and guided local trips in the Lamphayaklang valley"
+  },
+  "location": {
+    "th": "ต.ลำพญากลาง อ.มวกเหล็ก จ.สระบุรี",
+    "en": "Lamphayaklang, Muak Lek, Saraburi"
+  },
+  "address": {
+    "th": "ธนิสราฟาร์ม ต.ลำพญากลาง อ.มวกเหล็ก จ.สระบุรี (รอยืนยันที่อยู่เต็ม)",
+    "en": "tanisaraCafe, Lamphayaklang, Muak Lek, Saraburi, Thailand (full address to be confirmed)"
+  },
+  "phoneDisplay": "062 116 6822",
+  "phoneIntl": "+66621166822",
+  "email": "lnw.toranong@gmail.com",
+  "hours": [
+    {
+      "days": {
+        "th": "จันทร์ – ศุกร์",
+        "en": "Monday – Friday"
+      },
+      "open": "10:00",
+      "close": "18:00"
+    },
+    {
+      "days": {
+        "th": "เสาร์ – อาทิตย์",
+        "en": "Saturday – Sunday"
+      },
+      "open": "07:00",
+      "close": "18:00"
+    }
+  ],
+  "map": {
+    "query": "ธนิสราฟาร์ม ลำพญากลาง มวกเหล็ก สระบุรี",
+    "lat": "",
+    "lng": "",
+    "verified": false
+  },
+  "social": {
+    "communityFacebook": "https://www.facebook.com/profile.php?id=100057091824887",
+    "cafeFacebook": "https://www.facebook.com/profile.php?id=61578579593308",
+    "line": "",
+    "messenger": ""
+  },
+  "shopMode": "preview"
+}

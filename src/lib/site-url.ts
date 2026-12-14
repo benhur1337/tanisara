@@ -8,3 +8,11 @@ export function siteUrl(): string {
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   return "http://localhost:3000";
 }
+
+/**
+ * While the site is a private draft, ask search engines not to index it.
+ * Hidden unless SITE_NOINDEX is explicitly "false".
+ */
+export function siteNoindex(): boolean {
+  return process.env.SITE_NOINDEX !== "false";
+}
