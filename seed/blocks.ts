@@ -21,16 +21,24 @@ import type {
   TextAlign,
 } from "papacms-core";
 
+/**
+ * The owner's palette (olive, sun, marigold, orange, brown) on butter paper.
+ * Sun, orange and tint are surfaces with dark ink on them; brown carries the
+ * actions and notices; olive is the wordmark and small accents.
+ */
 export const color = {
-  canvas: "#fffef2", // page paper (Aesop cream)
-  taupe: "#f7ecdd", // warm band surface
-  panel: "#242424", // graphite panel surface
-  ink: "#3c3c43", // body text and ink rules (MUJI warm graphite)
-  deep: "#1d1d1f", // headings, prices, button hover
-  mid: "#666666", // captions, meta
-  onInk: "#fffef2", // text on graphite
-  hairline: "#c4c4c6", // quiet rules, chips
-  mark: "#7f0019", // the one brand red: wordmark, notices, badges
+  canvas: "#fffbec", // page paper (butter)
+  tint: "#fff1c2", // pale yellow band
+  sun: "#f4cb00", // bright yellow band (hero)
+  marigold: "#f3b502", // hover accents
+  orange: "#ec9701", // the booking band
+  olive: "#a0a401", // wordmark, "in stock", accents
+  brown: "#905301", // primary button, notices
+  brownDark: "#6e3f00", // primary hover
+  ink: "#33260f", // body text and ink rules (dark brown, never black)
+  deep: "#1f1606", // headings, prices
+  mid: "#6b5636", // captions, meta (not on sun or orange)
+  hairline: "#dcc483", // quiet rules, chips
 } as const;
 
 /** The type scale: one neutral grotesque at 400/700, one serif moment. */
@@ -66,11 +74,19 @@ export function page(children: PageNode[]): PageDocument {
   };
 }
 
-export type Surface = "canvas" | "taupe" | "panel";
+export type Surface = "canvas" | "tint" | "sun" | "orange";
+
+/** The paint of each surface (the border-colour recipe keys on these). */
+export const surfaceColor: Record<Surface, string> = {
+  canvas: color.canvas,
+  tint: color.tint,
+  sun: color.sun,
+  orange: color.orange,
+};
 
 /**
  * A full-width band holding a centred 1170px measure. `surface` paints the
- * band through the border-colour recipe (taupe or graphite).
+ * band through the border-colour recipe.
  */
 export function band(
   name: string,
@@ -85,7 +101,7 @@ export function band(
       width: "100%",
       height: "auto",
       borderWidth: "0rem",
-      borderColor: surface === "taupe" ? color.taupe : surface === "panel" ? color.panel : color.canvas,
+      borderColor: surfaceColor[surface],
       borderRadius: "0rem",
       padding,
       margin: "0rem",
@@ -198,26 +214,29 @@ export function prose(value: string, o: TextOptions = {}): ParagraphNode[] {
     .map((part) => text(part, o));
 }
 
-/** MUJI category chip: canvas pill with a quiet hairline. */
-export function chip(value: string, o: { tone?: "quiet" | "mark" } = {}): ParagraphNode {
-  const tone = o.tone === "mark" ? color.mark : color.hairline;
+/**
+ * MUJI category chip: a pill with a quiet hairline. `strong` outlines it in
+ * ink (use on sun/orange bands), `olive` and `brown` are status badges.
+ */
+export function chip(value: string, o: { tone?: "quiet" | "strong" | "olive" | "brown" } = {}): ParagraphNode {
+  const border = { quiet: color.hairline, strong: color.ink, olive: color.olive, brown: color.brown }[o.tone ?? "quiet"];
   return {
     id: id("paragraph"),
     type: "paragraph",
     props: {
       text: value,
       borderWidth: "1px",
-      borderColor: tone,
+      borderColor: border,
       borderRadius: "9999px",
       fontSize: "12px",
-      fontWeight: "400",
+      fontWeight: o.tone === "olive" || o.tone === "brown" ? "700" : "400",
       textAlign: "left",
-      color: o.tone === "mark" ? color.mark : color.ink,
+      color: o.tone === "brown" ? color.brown : color.ink,
     },
   };
 }
 
-/** A boxed note in brand red: route updates, "to be confirmed", samples. */
+/** A boxed note in brown: route updates, "to be confirmed", samples. */
 export function notice(value: string): ParagraphNode {
   return {
     id: id("paragraph"),
@@ -225,12 +244,12 @@ export function notice(value: string): ParagraphNode {
     props: {
       text: value,
       borderWidth: "1px",
-      borderColor: color.mark,
+      borderColor: color.brown,
       borderRadius: "0rem",
       fontSize: "14px",
       fontWeight: "400",
       textAlign: "left",
-      color: color.mark,
+      color: color.brown,
     },
   };
 }
@@ -252,42 +271,41 @@ function buttonNode(
   };
 }
 
-/** Graphite fill, cream label (Aesop primary). One per view, for booking. */
+/** Brown fill, canvas label (the one primary action: booking). */
 export function primary(label: string, href: string): ButtonNode {
   return buttonNode(label, href, {
-    color: color.onInk,
-    backgroundColor: color.ink,
-    hoverColor: color.onInk,
-    hoverBackgroundColor: color.deep,
-    borderWidth: "0rem",
-    borderColor: color.ink,
+    color: color.canvas,
+    backgroundColor: color.brown,
+    hoverColor: color.canvas,
+    hoverBackgroundColor: color.brownDark,
+    borderWidth: "1px",
+    borderColor: color.brown,
     borderRadius: "0rem",
   });
 }
 
-/** Outlined in ink on the surface it sits on. */
+/** Outlined in ink on the surface it sits on; fills marigold on hover. */
 export function secondary(label: string, href: string, surface: Surface = "canvas"): ButtonNode {
-  const background = surface === "taupe" ? color.taupe : color.canvas;
   return buttonNode(label, href, {
     color: color.deep,
-    backgroundColor: background,
-    hoverColor: color.onInk,
-    hoverBackgroundColor: color.deep,
+    backgroundColor: surfaceColor[surface],
+    hoverColor: color.deep,
+    hoverBackgroundColor: surface === "sun" || surface === "orange" ? color.canvas : color.marigold,
     borderWidth: "1px",
     borderColor: color.deep,
     borderRadius: "0rem",
   });
 }
 
-/** Cream button for graphite panels (keeps a 1px rule, so it is not a link). */
-export function onPanel(label: string, href: string): ButtonNode {
+/** Near-black button with a yellow label, for the orange band. */
+export function onOrange(label: string, href: string): ButtonNode {
   return buttonNode(label, href, {
-    color: color.deep,
-    backgroundColor: color.canvas,
+    color: color.sun,
+    backgroundColor: color.deep,
     hoverColor: color.deep,
-    hoverBackgroundColor: color.taupe,
+    hoverBackgroundColor: color.canvas,
     borderWidth: "1px",
-    borderColor: color.canvas,
+    borderColor: color.deep,
     borderRadius: "0rem",
   });
 }
@@ -296,16 +314,16 @@ export function onPanel(label: string, href: string): ButtonNode {
 export function link(
   label: string,
   href: string,
-  o: { surface?: Surface; tone?: "ink" | "mark"; size?: string; weight?: string } = {},
+  o: { surface?: Surface; tone?: "ink" | "brown"; size?: string; weight?: string } = {},
 ): ButtonNode {
-  const background = o.surface === "taupe" ? color.taupe : color.canvas;
-  const tone = o.tone === "mark" ? color.mark : color.ink;
+  const background = surfaceColor[o.surface ?? "canvas"];
+  const tone = o.tone === "brown" ? color.brown : color.ink;
   return buttonNode(label, href, {
     fontSize: o.size ?? "14.4px",
     fontWeight: o.weight ?? "700",
     color: tone,
     backgroundColor: background,
-    hoverColor: color.deep,
+    hoverColor: color.brown,
     hoverBackgroundColor: background,
     borderWidth: "0rem",
     borderColor: background,

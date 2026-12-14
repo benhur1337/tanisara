@@ -56,8 +56,8 @@ starting with `/__` is never routed and never listed in the dashboard.
 
 | Slug | Used as | Component |
 | --- | --- | --- |
-| `/__navbar`, `/__navbar-en` | **links only**: each `button` (in order) becomes a nav link. The link to `/<lang>/book` becomes the graphite header button. | `src/components/site-header.tsx` |
-| `/__footer`, `/__footer-en` | **rendered as blocks** inside the paper footer shell | `src/components/site-footer.tsx` |
+| `/__navbar`, `/__navbar-en` | **links only**: each `button` (in order) becomes a nav link. The link to `/<lang>/book` becomes the brown header button. | `src/components/site-header.tsx` |
+| `/__footer`, `/__footer-en` | **rendered as blocks** inside the canvas footer shell | `src/components/site-footer.tsx` |
 
 The wordmark, language chip, sticky shell and mobile sheet are in the header
 component. The interface strings that aren't page content (menu, skip link,
@@ -65,24 +65,32 @@ component. The interface strings that aren't page content (menu, skip link,
 
 ## Design system
 
-The site combines two references: **MUJI**, with one neutral grotesque at weight 400/700 only,
-warm graphite ink, a single brand red, square chrome with pill chips, and two columns on
-phones; and **Aesop**, with a cream paper canvas, ink as the hairline, a graphite primary
-button, warm-taupe bands, and exactly one humanist serif per page. Photography carries the
-warmth. There are no shadows, no gradients and no rounded cards.
+The structure comes from two references: **MUJI**, with one neutral grotesque at weight
+400/700 only, square chrome with pill chips, and two columns on phones; and **Aesop**, with
+ink as the hairline, a single solid primary button, full-width colour bands, and exactly
+one humanist serif per page. There are no shadows, no gradients and no rounded cards.
+
+The colour comes from the owner's palette (olive `#a0a401`, sun `#f4cb00`, marigold
+`#f3b502`, orange `#ec9701`, brown `#905301`) set on a butter canvas with dark-brown ink.
+Yellow and orange are **surfaces**, never text; brown is the action and accent colour;
+olive is decoration only (it fails contrast as text).
 
 Tokens (`seed/blocks.ts` → `color`, mirrored in `src/app/globals.css`):
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| canvas | `#fffef2` | page paper, footer |
-| taupe | `#f7ecdd` | alternate bands |
-| panel | `#242424` | graphite panel (the booking call-out) |
-| ink | `#3c3c43` | body text, outlined cards, primary button |
-| deep | `#1d1d1f` | headings, prices, hover |
-| mid | `#666666` | captions and meta |
-| hairline | `#c4c4c6` | rules, chips |
-| mark | `#7f0019` | the only colour: wordmark, notices, "sold out". Never a button fill. |
+| canvas | `#fffbec` | page background, footer |
+| tint | `#fff1c2` | alternate bands |
+| sun | `#f4cb00` | the home hero and every page header band |
+| marigold | `#f3b502` | hover fill for secondary buttons |
+| orange | `#ec9701` | the booking call-out band |
+| olive | `#a0a401` | wordmark chip, active-nav underline, "in stock" chip. Never text. |
+| brown | `#905301` | primary buttons, form submit, notices, "sold out" |
+| brownDark | `#6e3f00` | primary hover |
+| ink | `#33260f` | body text, outlined cards |
+| deep | `#1f1606` | headings, text on sun/orange, the button on orange |
+| mid | `#6b5636` | captions and meta on canvas/tint only (too faint on sun) |
+| hairline | `#dcc483` | rules, chips |
 
 Type: `Helvetica, Arial` for Latin, Noto Sans Thai for Thai, at 400 and 700
 only. The scale (`type` in `seed/blocks.ts`) is display 37.44px, h2 20px,
@@ -98,10 +106,10 @@ result by choosing these values:
 | To get | Set |
 | --- | --- |
 | The display serif (one per page, the page title) | a heading with `fontWeight: "400"` |
-| A taupe band / graphite panel | a container or section with `borderColor: "#f7ecdd"` / `"#242424"` and `borderWidth: "0rem"` |
-| An underlined text link | a button with `backgroundColor` `#fffef2` (or `#f7ecdd` on a taupe band) and `borderWidth: "0rem"` |
+| A coloured band | a container or section with `borderColor` `#fff1c2` (tint), `#f4cb00` (sun) or `#ec9701` (orange) and `borderWidth: "0rem"` |
+| An underlined text link | a button whose `backgroundColor` matches the band it sits on (`#fffbec`, `#fff1c2`, `#f4cb00` or `#ec9701`) and `borderWidth: "0rem"` |
 | A chip or badge | any block with `borderRadius: "9999px"` (compact, as wide as its label) |
-| A boxed notice | a paragraph with `borderWidth: "1px"` (red: `borderColor`/`color` `#7f0019`) |
+| A boxed notice | a paragraph with `borderWidth: "1px"` (brown: `borderColor`/`color` `#905301`) |
 | A hairline above a group | a column with `borderWidth: "1px 0px 0px 0px"` |
 | A centred 1170px measure | a container with `width: "min(100% - 40px, 1170px)"`, `margin: "0px auto"` |
 | Two-up on phones | a row with four or more children (fewer children stack to one column) |
@@ -110,17 +118,18 @@ Text in paragraphs keeps its line breaks (`white-space: pre-line`).
 
 `seed/blocks.ts` wraps all of these: `band`, `row`, `column`, `ruled`,
 `card`, `display`, `heading`, `text`, `caption`, `chip`, `notice`,
-`primary`, `secondary`, `onPanel`, `link`, `photo`, `gallery`, `form`. Use
+`primary`, `secondary`, `onOrange`, `link`, `photo`, `gallery`, `form`. Use
 them rather than hand-writing props.
 
 ### Page pattern
 
 Every page follows the same pattern:
 
-1. A header band: a chip, the display-serif title, and an intro.
+1. A sun-yellow header band (`pageHeader`): a chip, the display-serif title,
+   and an intro. Links or buttons inside it must use the `"sun"` surface.
 2. Bands of tiles (photo, chip, h3, small text, price, text link), on the
-   canvas or alternating with taupe.
-3. One graphite action: booking.
+   canvas or alternating with tint.
+3. One orange call-out for the main action: booking.
 
 Use `tileRows()` to lay out a catalogue. It pads short rows, so a single
 tile isn't stretched to full width.

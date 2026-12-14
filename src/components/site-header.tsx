@@ -8,7 +8,7 @@ import type { NavLink } from "papacms-core";
 import { alternatePath, otherLocale, ui, type Locale } from "@/lib/i18n";
 
 // The link to the booking page is the one action in the header: it renders as
-// the graphite button rather than as a menu item.
+// the brown button rather than as a menu item.
 function isBookLink(link: NavLink) {
   return /\/book\/?$/.test(link.href);
 }
@@ -72,7 +72,7 @@ export function SiteHeader({
               aria-current={isActive(link.href) ? "page" : undefined}
               className={`text-[14.4px] font-bold transition-colors hover:text-ink-deep ${
                 isActive(link.href)
-                  ? "text-ink-deep underline decoration-1 underline-offset-[18px]"
+                  ? "text-ink-deep underline decoration-olive decoration-[3px] underline-offset-[17px]"
                   : "text-ink"
               }`}
               href={link.href}
@@ -117,7 +117,7 @@ export function SiteHeader({
               <Link
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={`border-b border-hairline-soft py-4 text-[18px] font-bold ${
-                  isActive(link.href) ? "text-mark" : "text-ink-deep"
+                  isActive(link.href) ? "text-brown" : "text-ink-deep"
                 }`}
                 href={link.href}
                 key={link.href}

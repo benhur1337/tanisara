@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#fffef2",
+  themeColor: "#f4cb00",
 };
 
 // Site chrome (header/footer) lives in app/(site)/layout.tsx, so the admin

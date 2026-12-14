@@ -1,8 +1,8 @@
 /**
  * tanisara's pages as PageDocuments, one set per language. Each page follows
- * the same catalogue rhythm: a header band with a chip and the display-serif
- * title, bands of tiles separated by surface or hairline, and one graphite
- * action. Run `npm run seed` to write them to the database.
+ * the same catalogue rhythm: a sun-yellow header band with a chip and the display-serif
+ * title, bands of tiles separated by surface or hairline, and one orange
+ * booking call-out. Run `npm run seed` to write them to the database.
  */
 import type { PageDocument, PageNode } from "papacms-core";
 import { footerSlug, navbarSlug, type Locale } from "../src/lib/i18n";
@@ -19,7 +19,7 @@ import {
   heading,
   link,
   notice,
-  onPanel,
+  onOrange,
   page,
   photo,
   primary,
@@ -362,11 +362,12 @@ function pageHeader(kicker: string, title: string, intro?: string, extra: PageNo
     "Page header",
     [
       column(
-        [chip(kicker), display(title), ...(intro ? [text(intro, { style: type.lead })] : []), ...extra],
+        [chip(kicker, { tone: "strong" }), display(title), ...(intro ? [text(intro, { style: type.lead, color: color.deep })] : []), ...extra],
         { gap: "16px", align: "start" },
       ),
     ],
-    { padding: "48px 0px 32px" },
+    // Every page opens on a sun-yellow band; extras must use the "sun" surface.
+    { surface: "sun", padding: "48px 0px 40px" },
   );
 }
 
@@ -410,7 +411,7 @@ function tripTile(trip: Trip, lang: Locale, l: Copy): PageNode {
           heading(t(trip.title, lang), { style: type.h3 }),
           text(t(trip.summary, lang), { style: type.small }),
           text(`${tripPrice(trip, lang, l)} · ${tripGroup(trip, l)}`, { style: type.title, color: color.deep }),
-          ...(notice ? [caption(`${formatDate(notice.date, lang)} — ${t(notice.text, lang)}`, { color: color.mark })] : []),
+          ...(notice ? [caption(`${formatDate(notice.date, lang)} — ${t(notice.text, lang)}`, { color: color.brown })] : []),
           link(l.trips.seeTrip, `/${lang}/trips/${trip.slug}`),
         ],
         { gap: "8px", align: "start", padding: "4px 0px 0px" },
@@ -457,17 +458,17 @@ function bookPanel(lang: Locale, l: Copy): PageNode {
         [
           column(
             [
-              heading(l.home.bookCta, { color: color.onInk }),
-              text(l.home.bookText, { color: color.onInk }),
+              heading(l.home.bookCta),
+              text(l.home.bookText, { color: color.deep }),
             ],
             { gap: "8px" },
           ),
-          column([onPanel(l.home.bookCta, `/${lang}/book`)], { align: "start", justify: "center" }),
+          column([onOrange(l.home.bookCta, `/${lang}/book`)], { align: "start", justify: "center" }),
         ],
         { align: "center" },
       ),
     ],
-    { surface: "panel", padding: "40px 0px" },
+    { surface: "orange", padding: "40px 0px" },
   );
 }
 
@@ -495,10 +496,10 @@ function homePage(c: Content, lang: Locale, l: Copy): SeedPage {
               photo(c.home.heroImage.src, t(c.home.heroImage.alt, lang), [4, 3]),
               column(
                 [
-                  chip(t(c.settings.location, lang)),
+                  chip(t(c.settings.location, lang), { tone: "strong" }),
                   display(t(c.home.heroTitle, lang)),
                   text(t(c.home.heroText, lang)),
-                  row([primary(l.home.bookCta, `/${lang}/book`), secondary(l.home.seeCafe, `/${lang}/cafe`, "taupe")], {
+                  row([primary(l.home.bookCta, `/${lang}/book`), secondary(l.home.seeCafe, `/${lang}/cafe`, "sun")], {
                     gap: "12px",
                     padding: "8px 0px 0px",
                   }),
@@ -509,7 +510,7 @@ function homePage(c: Content, lang: Locale, l: Copy): SeedPage {
             { gap: "40px", align: "center" },
           ),
         ],
-        { surface: "taupe", padding: "40px 0px" },
+        { surface: "sun", padding: "40px 0px" },
       ),
       band("Two routes", [
         row([
@@ -588,7 +589,7 @@ function cafePage(c: Content, lang: Locale, l: Copy): SeedPage {
     content: page([
       pageHeader(t(s.siteName, lang), l.cafe.title, t(c.cafe.intro, lang)),
       band("Photos", [row(c.cafe.photos.map((p) => photo(p.src, t(p.alt, lang))), { gap: "16px" })], {
-        padding: "0px 0px 30px",
+        padding: "40px 0px 30px",
       }),
       band("Menu", [sectionHead(l.cafe.menu), notice(t(c.menu.note, lang)), row(sections, { gap: "32px" })]),
       band(
@@ -599,20 +600,20 @@ function cafePage(c: Content, lang: Locale, l: Copy): SeedPage {
             column([
               heading(l.cafe.directions, { style: type.h3 }),
               ...prose(t(c.cafe.directions, lang), { style: type.small }),
-              column([secondary(l.contact.openMap, mapUrl(s), "taupe")], { align: "start" }),
+              column([secondary(l.contact.openMap, mapUrl(s), "tint")], { align: "start" }),
             ]),
             column(
               [
                 heading(l.cafe.contact, { style: type.h3 }),
-                link(l.contact.call(s.phoneDisplay), `tel:${s.phoneIntl}`, { surface: "taupe" }),
-                link(s.email, `mailto:${s.email}`, { surface: "taupe", weight: "400" }),
-                link(l.contact.cafeFacebook, s.social.cafeFacebook, { surface: "taupe", weight: "400" }),
+                link(l.contact.call(s.phoneDisplay), `tel:${s.phoneIntl}`, { surface: "tint" }),
+                link(s.email, `mailto:${s.email}`, { surface: "tint", weight: "400" }),
+                link(l.contact.cafeFacebook, s.social.cafeFacebook, { surface: "tint", weight: "400" }),
               ],
               { align: "start" },
             ),
           ], { gap: "32px" }),
         ],
-        { surface: "taupe" },
+        { surface: "tint" },
       ),
       band("Also here", [
         sectionHead(l.cafe.alsoHere),
@@ -627,7 +628,7 @@ function cafePage(c: Content, lang: Locale, l: Copy): SeedPage {
 
 function stayPage(c: Content, lang: Locale, l: Copy): SeedPage {
   const units = c.stay.map((unit, index) => {
-    const surface: Surface = index % 2 === 1 ? "taupe" : "canvas";
+    const surface: Surface = index % 2 === 1 ? "tint" : "canvas";
     const rate = unit.rate.amount
       ? `${formatBaht(unit.rate.amount, lang)} ${t(unit.rate.unit, lang)}`
       : `${t(unit.rate.note, lang) || l.rateOnRequest} · ${t(unit.rate.unit, lang)}`;
@@ -687,7 +688,7 @@ function tripsPage(c: Content, lang: Locale, l: Copy): SeedPage {
             column([text(l.trips.smallGroups), column([primary(l.home.bookCta, `/${lang}/book`)], { align: "start" })]),
           ], { gap: "32px" }),
         ],
-        { surface: "taupe" },
+        { surface: "tint" },
       ),
     ]),
   };
@@ -750,7 +751,7 @@ function tripPage(c: Content, trip: Trip, lang: Locale, l: Copy): SeedPage {
             column([fact(l.trips.availability, t(trip.availability, lang)), fact(l.trips.suitability, t(trip.suitability, lang))], { gap: "20px" }),
           ], { gap: "32px" }),
         ],
-        { surface: "taupe" },
+        { surface: "tint" },
       ),
       ...(related.length
         ? [band("Related stories", [sectionHead(l.trips.relatedStories), ...tileRows(related.map((s) => storyTile(s, lang, l)))])]
@@ -769,7 +770,7 @@ function explorePage(c: Content, lang: Locale, l: Copy): SeedPage {
     title: l.explore.title,
     content: page([
       pageHeader(t(c.settings.communityName, lang), l.explore.title, l.explore.intro, [
-        link(l.explore.followCommunity, c.settings.social.communityFacebook, { weight: "400" }),
+        link(l.explore.followCommunity, c.settings.social.communityFacebook, { weight: "400", surface: "sun" }),
       ]),
       band("Stories", tileRows(c.stories.map((story) => storyTile(story, lang, l)))),
     ]),
@@ -800,7 +801,7 @@ function storyPage(c: Content, story: Story, lang: Locale, l: Copy): SeedPage {
         { padding: "32px 0px 40px", gap: "24px" },
       ),
       ...(trips.length
-        ? [band("Related trips", [sectionHead(l.explore.relatedTrips), ...tileRows(trips.map((trip) => tripTile(trip, lang, l)))], { surface: "taupe" })]
+        ? [band("Related trips", [sectionHead(l.explore.relatedTrips), ...tileRows(trips.map((trip) => tripTile(trip, lang, l)))], { surface: "tint" })]
         : []),
     ]),
   };
@@ -834,7 +835,7 @@ function bookPage(c: Content, lang: Locale, l: Copy, formId: number): SeedPage {
             { gap: "48px", align: "start" },
           ),
         ],
-        { padding: "0px 0px 48px" },
+        { padding: "40px 0px 48px" },
       ),
     ]),
   };
@@ -852,7 +853,7 @@ function shopPage(c: Content, lang: Locale, l: Copy): SeedPage | null {
       title: l.shop.title,
       content: page([
         pageHeader(t(c.settings.siteName, lang), l.shop.comingSoonTitle, l.shop.comingSoon, [
-          secondary(l.shop.enquire, `/${lang}/contact`),
+          secondary(l.shop.enquire, `/${lang}/contact`, "sun"),
         ]),
       ]),
     };
@@ -867,7 +868,7 @@ function shopPage(c: Content, lang: Locale, l: Copy): SeedPage | null {
             text(t(product.name, lang), { style: type.title, color: color.deep }),
             caption(t(product.description, lang)),
             text(product.price ? formatBaht(product.price, lang) : l.rateOnRequest, { style: type.bodyBold, color: color.deep }),
-            chip(l.shop.stock[product.stock], { tone: product.stock === "out" ? "mark" : "quiet" }),
+            chip(l.shop.stock[product.stock], { tone: product.stock === "out" ? "brown" : product.stock === "in-stock" ? "olive" : "quiet" }),
             caption(l.shop.fulfilment[product.fulfilment]),
             link(l.shop.enquireItem, `/${lang}/contact`),
           ],
@@ -901,7 +902,7 @@ function contactPage(c: Content, lang: Locale, l: Copy): SeedPage {
     title: l.contact.title,
     content: page([
       pageHeader(t(s.siteName, lang), l.contact.title, l.contact.intro),
-      band("Channels", [column(channels, { align: "start", gap: "12px" })], { padding: "0px 0px 40px" }),
+      band("Channels", [column(channels, { align: "start", gap: "12px" })], { padding: "40px 0px" }),
       band(
         "Find us",
         [
@@ -909,13 +910,13 @@ function contactPage(c: Content, lang: Locale, l: Copy): SeedPage {
             column([
               heading(l.contact.address, { style: type.h3 }),
               text(t(s.address, lang)),
-              column([secondary(l.contact.openMap, mapUrl(s), "taupe")], { align: "start" }),
+              column([secondary(l.contact.openMap, mapUrl(s), "tint")], { align: "start" }),
               ...(s.map.verified ? [] : [caption(l.contact.mapUnverified)]),
             ]),
             column([heading(l.contact.hours, { style: type.h3 }), text(hoursLines(c, lang))]),
           ], { gap: "32px" }),
         ],
-        { surface: "taupe" },
+        { surface: "tint" },
       ),
       bookPanel(lang, l),
     ]),
@@ -929,9 +930,9 @@ function policyPage(c: Content, key: "privacy" | "bookingPolicy", lang: Locale, 
     title: t(policy.title, lang),
     content: page([
       pageHeader(t(c.settings.siteName, lang), t(policy.title, lang), undefined, [
-        caption(`${l.updated} ${formatDate(policy.updated, lang)}`),
+        caption(`${l.updated} ${formatDate(policy.updated, lang)}`, { color: color.ink }),
       ]),
-      band("Policy", [column(prose(t(policy.body, lang)), { gap: "16px" })], { padding: "0px 0px 48px" }),
+      band("Policy", [column(prose(t(policy.body, lang)), { gap: "16px" })], { padding: "40px 0px 48px" }),
     ]),
   };
 }

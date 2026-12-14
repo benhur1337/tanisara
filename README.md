@@ -75,14 +75,14 @@ The booking page uses a CMS form, one in Thai and one in English. The server che
 
 The look comes from two references, MUJI and Aesop:
 
-- **The page.** Cream paper (`#fffef2`) with warm graphite ink (`#3c3c43`), and bands of warm taupe (`#f7ecdd`) and graphite (`#242424`).
+- **The page.** A butter canvas (`#fffbec`) with dark-brown ink (`#33260f`). The hero and every page header are sun-yellow bands (`#f4cb00`), the booking call-out is orange (`#ec9701`), and alternate bands are a pale tint (`#fff1c2`).
 - **Type.** One neutral grotesque (Helvetica/Arial, with Noto Sans Thai) at weight 400 and 700 only. Each page title is the single serif moment (Optima, with Noto Serif Thai).
-- **Colour.** One brand red (`#7f0019`), used only for the wordmark chip, notices and "sold out".
+- **Colour.** The owner's palette: olive `#a0a401`, sun `#f4cb00`, marigold `#f3b502`, orange `#ec9701` and brown `#905301`. Brown is for buttons, notices and "sold out". Olive marks the wordmark and the active nav link. Yellow and orange are only used as backgrounds, never as text.
 - **Shapes.** Square buttons and fields, photos at 2px corners, pill chips. Hairlines instead of shadows.
 - **Footer.** Light, never inverted.
 - **Phones.** Product rows of four stay two-up.
 
-The photography carries the warmth. Tokens and recipes are in [`SKILLS.md`](SKILLS.md) and [`src/app/globals.css`](src/app/globals.css). The palette and the text wordmark are to be confirmed with Khun Thanon.
+Tokens and recipes are in [`SKILLS.md`](SKILLS.md) and [`src/app/globals.css`](src/app/globals.css). The text wordmark is to be confirmed with Khun Thanon.
 
 ## Tech
 

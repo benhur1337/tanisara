@@ -8,33 +8,36 @@
 @source "../../node_modules/papacms-core/src";
 
 /*
- * tanisara design system — a paper catalogue for a valley café.
+ * tanisara design system — a sunlit catalogue for a valley café.
  *
- * Drawn from two references (see README "Design"):
- *   MUJI  — one neutral grotesque at 400/700 only, warm graphite ink, a single
- *           brand red kept for the wordmark and notices, square chrome with
- *           pill chips, two columns kept on phones.
- *   Aesop — cream paper canvas, ink used as the hairline, a graphite primary
- *           button, warm-taupe bands, and exactly one humanist display serif
- *           moment per page.
- * Photography carries the warmth. No shadows, no gradients, no soft corners.
+ * Structure from two references (see README "Design"):
+ *   MUJI  — one neutral grotesque at 400/700 only, square chrome with pill
+ *           chips, hairlines instead of shadows, two columns kept on phones.
+ *   Aesop — paper canvas, one solid primary button, full-width colour bands,
+ *           exactly one humanist display serif moment per page.
+ * Colour from the owner's palette: olive, sun yellow, marigold, orange and
+ * brown, on butter paper with dark-brown ink. Yellow and orange are surfaces
+ * (dark text on them); brown carries actions and notices; olive is the
+ * wordmark. No shadows, no gradients, no soft corners.
  */
 @theme {
+  /* Palette */
+  --color-olive: #a0a401;
+  --color-sun: #f4cb00;
+  --color-marigold: #f3b502;
+  --color-orange: #ec9701;
+  --color-brown: #905301;
+  --color-brown-dark: #6e3f00;
   /* Surfaces */
-  --color-canvas: #fffef2;
-  --color-taupe: #f7ecdd;
-  --color-panel: #242424;
-  /* Ink */
-  --color-ink: #3c3c43;
-  --color-ink-deep: #1d1d1f;
-  --color-ink-mid: #666666;
-  --color-ink-faint: #8f8f8f;
-  --color-on-ink: #fffef2;
+  --color-canvas: #fffbec;
+  --color-tint: #fff1c2;
+  /* Ink (dark brown, never black) */
+  --color-ink: #33260f;
+  --color-ink-deep: #1f1606;
+  --color-ink-mid: #6b5636;
   /* Rules */
-  --color-hairline: #c4c4c6;
-  --color-hairline-soft: #e0ddd2;
-  /* The one brand voltage */
-  --color-mark: #7f0019;
+  --color-hairline: #dcc483;
+  --color-hairline-soft: #efe0b0;
 
   --radius-card: 2px;
 
@@ -127,22 +130,29 @@
 /* Recipe — surfaces. Containers have no background prop, so a container or
    section whose border colour is a surface token (with a 0 width border)
    paints as that surface. */
-.cms-canvas :is(section, div)[style*="border-color:#f7ecdd"] {
-  background-color: var(--color-taupe);
+.cms-canvas :is(section, div)[style*="border-color:#fff1c2"] {
+  background-color: var(--color-tint);
 }
 
-.cms-canvas :is(section, div)[style*="border-color:#242424"] {
-  background-color: var(--color-panel);
-  color: var(--color-on-ink);
+.cms-canvas :is(section, div)[style*="border-color:#f4cb00"] {
+  background-color: var(--color-sun);
+}
+
+.cms-canvas :is(section, div)[style*="border-color:#ec9701"] {
+  background-color: var(--color-orange);
+}
+
+.cms-canvas :is(section, div)[style*="border-color:#a0a401"][style*="border-width:0rem"] {
+  background-color: var(--color-olive);
 }
 
 /* Photographs: the 2px catalogue corner, and a quiet paper tone while
    they load. */
 .cms-canvas img {
-  background-color: var(--color-taupe);
+  background-color: var(--color-tint);
 }
 
-/* Buttons: square, graphite or outlined. The renderer sets colours; this
+/* Buttons: square, brown or outlined. The renderer sets colours; this
    sets the label's line and the Aesop 13/24/12 padding. */
 .cms-canvas .cms-button {
   padding: 13px 24px 12px !important;
@@ -152,10 +162,13 @@
     background-color 150ms ease;
 }
 
-/* Recipe — text link. A button on the canvas colour with no border reads as
-   an underlined inline link, flush with the text above it. */
-.cms-canvas .cms-button[style*="background-color:#fffef2"][style*="border-width:0rem"],
-.cms-canvas .cms-button[style*="background-color:#f7ecdd"][style*="border-width:0rem"] {
+/* Recipe — text link. A button painted the colour of the surface it sits on
+   (canvas, tint, sun or orange) with no border reads as an underlined
+   inline link, flush with the text above it. */
+.cms-canvas .cms-button[style*="background-color:#fffbec"][style*="border-width:0rem"],
+.cms-canvas .cms-button[style*="background-color:#fff1c2"][style*="border-width:0rem"],
+.cms-canvas .cms-button[style*="background-color:#f4cb00"][style*="border-width:0rem"],
+.cms-canvas .cms-button[style*="background-color:#ec9701"][style*="border-width:0rem"] {
   padding: 2px 0 !important;
   text-decoration: underline 1px !important;
   text-underline-offset: 0.3em;
@@ -190,7 +203,7 @@
   }
 }
 
-/* Forms (booking): square fields with an ink rule, graphite submit. */
+/* Forms (booking): square fields with an ink rule, brown submit. */
 .cms-canvas form {
   max-width: 40rem;
   gap: 20px;
@@ -225,8 +238,8 @@
 
 .cms-canvas form button[type="submit"] {
   border-radius: 0;
-  background-color: var(--color-ink);
-  color: var(--color-on-ink);
+  background-color: var(--color-brown);
+  color: var(--color-canvas);
   font-size: 14.4px;
   font-weight: 700;
   padding: 13px 24px 12px;
@@ -234,19 +247,19 @@
 }
 
 .cms-canvas form button[type="submit"]:hover {
-  background-color: var(--color-ink-deep);
+  background-color: var(--color-brown-dark);
 }
 
 .cms-canvas form ~ p,
 .cms-canvas form > p {
-  color: var(--color-mark);
+  color: var(--color-brown);
 }
 
 /* The form's thank-you note. */
 .cms-canvas p.bg-emerald-50 {
-  border: 1px solid var(--color-ink);
+  border: 1px solid var(--color-olive);
   border-radius: 0;
-  background-color: var(--color-canvas);
+  background-color: var(--color-tint);
   color: var(--color-ink-deep);
   padding: 16px;
   font-size: 16px;
@@ -267,15 +280,15 @@
  * --------------------------------------------------------------------- */
 
 @utility wordmark {
-  @apply inline-flex h-6 items-center bg-mark px-2 text-[14.4px] leading-none font-bold text-white;
+  @apply inline-flex h-6 items-center bg-olive px-2 text-[14.4px] leading-none font-bold text-ink-deep;
 }
 
 @utility chip {
-  @apply inline-flex items-center rounded-full border border-hairline px-3 py-1 text-[14px] leading-none text-ink transition-colors hover:border-ink-deep hover:text-ink-deep;
+  @apply inline-flex items-center rounded-full border border-hairline px-3 py-1 text-[14px] leading-none text-ink transition-colors hover:border-ink-deep hover:bg-sun hover:text-ink-deep;
 }
 
 @utility btn-ink {
-  @apply inline-flex min-h-10 items-center justify-center bg-ink px-5 text-[14.4px] font-bold text-on-ink transition-colors hover:bg-ink-deep;
+  @apply inline-flex min-h-10 items-center justify-center bg-brown px-5 text-[14.4px] font-bold text-canvas transition-colors hover:bg-brown-dark;
 }
 
 /* The footer document is authored on the canvas: links sit flush. */
